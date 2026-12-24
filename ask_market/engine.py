@@ -146,6 +146,8 @@ def judge(got, pool, rand):
 def event(card, seed=1):
     p = data.load(card["symbol"])
     ok, rng = within(card, p), np.random.default_rng(seed)
+    if not ok.any():
+        raise data.DataError("no prices in those dates")
     if card["when"]["type"] == "month":
         month = p.days.astype("datetime64[M]")
         ends = np.flatnonzero(month[1:] != month[:-1])  # last bar of each finished month
@@ -159,8 +161,6 @@ def event(card, seed=1):
             rand = np.array([rng.choice(rets, len(got), replace=False).mean() for _ in range(DRAWS)])
     else:
         hold, idx = card["hold"], np.flatnonzero(ok)
-        if not len(idx):
-            raise data.DataError("no prices in those dates")
         last = idx[-1]
         at_i = spaced(starts(card, p), hold, last)
         got = p.c[at_i + hold] / p.c[at_i] - 1 if len(at_i) else np.array([])

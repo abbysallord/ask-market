@@ -102,3 +102,36 @@ def test_update_stops_at_once_without_kite(monkeypatch, tmp_path):
     with pytest.raises(data.DataError, match="not installed"):
         data.update(say=lambda *_: None)
     assert len(ran) == 1
+
+
+@pytest.mark.parametrize("bad", [
+    {"kind": []}, {"kind": {}}, {**GOOD, "when": {"type": []}}, {**GOOD, "when": {"type": {}}}, {"kind": "refuse", "reason": []},
+    {**GOOD, "hold": float("inf")}, {**GOOD, "hold": float("nan")}, {**GOOD, "hold": 10**400},
+    {"kind": "strategy", "names": [["pairs"]]}, {"kind": "strategy", "names": [{}]}])
+def test_malformed_cards_give_a_card_error(bad):
+    with pytest.raises(card.CardError):
+        card.check(bad)
+
+
+@pytest.mark.parametrize("sent,kept", [
+    ("one note", ["one note"]), (["a", 3, None, " b "], ["a", "b"]), ({"a": 1}, []), (5, []), (None, []), (list("abcde"), ["a", "b", "c"])])
+def test_assumed_is_always_a_short_list_of_text(sent, kept):
+    assert card.assumed({"assumed": sent}) == kept
+    assert card.assumed(None) == []
+
+
+@pytest.mark.parametrize("when", [{"type": "month", "month": "november"}, {"type": "weekday", "day": "monday"}])
+def test_dates_without_prices_are_a_plain_error(monkeypatch, when):
+    days = np.arange("2020-01-01", "2020-06-01", dtype="datetime64[D]")
+    x = np.linspace(100, 110, len(days))
+    monkeypatch.setattr(data, "load", lambda s: data.Prices(s, days, x, x, x, x))
+    with pytest.raises(data.DataError, match="no prices in those dates"):
+        engine.event(card.check({"kind": "event", "symbol": "Nifty", "when": when, "from": "2030-01-01"}))
+
+
+def test_bars_stay_on_screen_after_a_big_loss():
+    c = {"kind": "invest", "symbol": "INFY"}
+    r = {"invested": 100000, "value": 20000, "monthly_value": 25000, "cases": 20, "gap": -0.2, "busiest_buys": 1,
+         "busiest": 2020, "verdict": "NO, BEHIND MONTHLY", "gap_without_busiest": -0.2, "beats_random": 0.1}
+    body, _ = render.invest(c, r)
+    assert max(len(re.sub(r"\033\[[\d;]*m", "", x)) for x in body) <= render.WIDTH

@@ -73,8 +73,19 @@ def symbol(x):
     raise CardError(f"no prices for {x!r}.{hint}")
 
 
+def one_of(x, allowed):
+    return isinstance(x, str) and x in allowed
+
+
+def assumed(raw):
+    """The AI's own notes, as a short list of text whatever shape it sent."""
+    notes = raw.get("assumed") if isinstance(raw, dict) else None
+    notes = [notes] if isinstance(notes, str) else notes if isinstance(notes, list) else []
+    return [x.strip()[:200] for x in notes if isinstance(x, str) and x.strip()][:3]
+
+
 def number(field, x, kind, low, high):
-    if isinstance(x, bool) or not isinstance(x, (int, float)) or (kind is int and x != int(x)):
+    if isinstance(x, bool) or not isinstance(x, (int, float)) or not abs(x) < 1e15 or (kind is int and x != int(x)):
         raise CardError(f"{field} must be a {'whole ' if kind is int else ''}number")
     if not low <= x <= high:
         raise CardError(f"{field} must be between {low} and {high}")
@@ -91,7 +102,7 @@ def day(field, x):
 
 
 def trigger(w):
-    if not isinstance(w, dict) or w.get("type") not in TRIGGERS:
+    if not isinstance(w, dict) or not one_of(w.get("type"), TRIGGERS):
         raise CardError(f"when.type must be one of: {', '.join(TRIGGERS)}")
     spec = TRIGGERS[w["type"]]
     if extra := set(w) - set(spec) - {"type"}:
@@ -118,14 +129,14 @@ FIELDS = {"event": {"symbol", "signal", "when", "hold"}, "invest": {"symbol", "s
 
 def check(card):
     """Return the card with every default filled in, or raise CardError."""
-    if not isinstance(card, dict) or card.get("kind") not in FIELDS:
+    if not isinstance(card, dict) or not one_of(card.get("kind"), FIELDS):
         raise CardError(f"kind must be one of: {', '.join(FIELDS)}")
     kind = card["kind"]
     shared = {"kind", "assumed"} | (set() if kind == "refuse" else {"from", "to"})
     if extra := set(card) - FIELDS[kind] - shared:
         raise CardError(f"a {kind} card does not use: {', '.join(sorted(extra))}")
     if kind == "refuse":
-        if card.get("reason") not in REASONS:
+        if not one_of(card.get("reason"), REASONS):
             raise CardError(f"reason must be one of: {', '.join(REASONS)}")
         return {"kind": kind, "reason": card["reason"]}
     out = {"kind": kind, "from": day("from", card.get("from")), "to": day("to", card.get("to"))}
@@ -145,7 +156,7 @@ def check(card):
             out["amount"] = number("amount", card.get("amount", 5000), float, 1, 1e9)
     elif kind == "strategy":
         picked = card.get("names")
-        if not isinstance(picked, list) or not picked or any(n not in STRATEGIES for n in picked):
+        if not isinstance(picked, list) or not picked or any(not one_of(n, STRATEGIES) for n in picked):
             raise CardError(f"names must list some of: {', '.join(STRATEGIES)}")
         out["names"] = [n for n in STRATEGIES if n in picked]
         out["symbol"] = symbol(card["symbol"]) if card.get("symbol") else None

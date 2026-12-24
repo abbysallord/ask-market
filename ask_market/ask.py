@@ -42,12 +42,12 @@ def to_card(question, model=MODEL, ask=claude):
     """One retry if the card breaks a rule, with the rule quoted back."""
     raw = parse(ask(question, model))
     try:
-        return card.check(raw), (raw or {}).get("assumed") or []
+        return card.check(raw), card.assumed(raw)
     except card.CardError as e:
         problem = e
     raw = parse(ask(f"{question}\n\n(Your last card was rejected: {problem}. Card: {json.dumps(raw)}. "
                     "Send a corrected card, or refuse with other_data if it can't be done.)", model))
     try:
-        return card.check(raw), (raw or {}).get("assumed") or []
+        return card.check(raw), card.assumed(raw)
     except card.CardError as e:
         raise AskError(f"I couldn't turn that into a test: {e}")

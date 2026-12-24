@@ -88,7 +88,7 @@ def event(c, r):
 def invest(c, r):
     if "value" not in r:
         return ["  It never happened in this period."], []
-    top = max(r["value"], r["monthly_value"])
+    top = max(r["invested"], r["value"], r["monthly_value"])
     row = lambda name, v, code: f"  {name:<18}{rupees(v):>12}  {bar(v, top, 36, code)}"
     out = [row("Money put in", r["invested"], "2"), row("Your rule", r["value"], NOTE), row("Monthly instead", r["monthly_value"], "34"), "",
            f"  {r['cases']} buys. Your rule ended {abs(r['gap']) * 100:.1f}% {'ahead' if r['gap'] > 0 else 'behind'}."]
@@ -180,8 +180,8 @@ def screen(question, words, assumed, c, r, asked=0):
     if r.get("last"):
         out += [paint(f"  Prices from Kite CLI, {nice(r['first'])} to {nice(r['last'])}", "36")]
     out += [paint(x, "2") for x in wrap("What I tested: " + words)]
-    for a in assumed[:3]:
-        out += [paint(x, "2") for x in wrap("I assumed: " + str(a))]
+    for a in assumed:
+        out += [paint(x, "2") for x in wrap("I assumed: " + a)]
     body, notes = {"event": event, "invest": invest, "rank": rank, "compare": compare, "strategy": strategy}[c["kind"]](c, r)
     v = r["verdict"]
     out += [""]

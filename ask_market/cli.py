@@ -41,7 +41,7 @@ def main():
                 raw = json.loads(a.card)
             except ValueError:
                 raise card.CardError("the card is not valid JSON")
-            c, assumed = card.check(raw), raw.get("assumed") or []
+            c, assumed = card.check(raw), card.assumed(raw)
         elif question:
             c, assumed = ask.to_card(question, a.model)
         else:
