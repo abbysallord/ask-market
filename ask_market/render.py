@@ -94,7 +94,7 @@ def invest(c, r):
     if r["busiest_buys"] > r["cases"] / 4 or "ONLY BECAUSE" in r["verdict"]:
         w = r["gap_without_busiest"]
         tail = "" if w is None else f" Leave {r['busiest']} out and it ends {abs(w) * 100:.1f}% {'ahead' if w > 0 else 'behind'}."
-        notes.append(f"{r['busiest_buys']} of the {r['cases']} buys were in {r['busiest']}.{tail}")
+        out += wrap(f"{r['busiest_buys']} of them were in {r['busiest']}.{tail}")
     if r["beats_random"] is not None:
         notes.append(f"It beat {min(99, int(r['beats_random'] * 100))}% of 2,000 tries at buying on the same number of random days.")
     notes.append("This is one stretch of history, not proof. You'd also need the cash ready each time. Costs and dividends are left out.")
