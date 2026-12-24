@@ -35,7 +35,7 @@ def main():
             failed = data.update()
             for s, why in failed.items():
                 print(f"  {s}: {why}")
-            return print(f"Prices are up to date. {len(failed)} symbols failed." if failed else "Prices are up to date.")
+            return print(f"Prices are up to date, except {len(failed)} symbols listed above." if failed else "Prices are up to date.")
         if a.card:
             try:
                 raw = json.loads(a.card)

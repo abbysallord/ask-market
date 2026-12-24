@@ -119,6 +119,8 @@ def update(symbols=None, say=print):
         start = date.fromisoformat(last[s]) + timedelta(days=1) if s in last else first
         if start <= end:
             todo[s] = start
+    if todo:
+        token(INDEX)  # stop here if Kite is missing or logged out
     with ThreadPoolExecutor(4) as pool:
         jobs = {pool.submit(fetch, s, start, end, limiter): s for s, start in todo.items()}
         for job in as_completed(jobs):

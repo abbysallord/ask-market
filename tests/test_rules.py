@@ -87,3 +87,18 @@ def test_t_table(t, df, p):
 
 def test_rupees_use_indian_commas():
     assert [render.rupees(x) for x in (999, 5000, 275000, 12345678)] == ["₹999", "₹5,000", "₹2,75,000", "₹1,23,45,678"]
+
+
+def test_update_stops_at_once_without_kite(monkeypatch, tmp_path):
+    monkeypatch.setattr(data, "HOME", tmp_path)
+    monkeypatch.setattr(data, "DB", tmp_path / "prices.db")
+    ran = []
+
+    def missing(cmd, **k):
+        ran.append(cmd)
+        raise FileNotFoundError
+
+    monkeypatch.setattr(data.subprocess, "run", missing)
+    with pytest.raises(data.DataError, match="not installed"):
+        data.update(say=lambda *_: None)
+    assert len(ran) == 1
