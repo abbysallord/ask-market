@@ -1,5 +1,6 @@
 import argparse
 import json
+import sqlite3
 import sys
 from datetime import datetime
 
@@ -31,11 +32,12 @@ def main():
     a = ap.parse_args()
     question = " ".join(a.question).strip()
     try:
-        if question == "update":
+        if question.lower() == "update":
             failed = data.update()
             for s, why in failed.items():
                 print(f"  {s}: {why}")
-            return print(f"Prices are up to date, except {len(failed)} symbols listed above." if failed else "Prices are up to date.")
+            most = f"Latest prices: {render.nice(data.latest())}." if data.latest() else "No prices saved."
+            return print(f"{most} {len(failed)} symbols failed, listed above." if failed else most)
         if a.card:
             try:
                 raw = json.loads(a.card)
@@ -49,6 +51,10 @@ def main():
         r = engine.run(c)
     except (ask.AskError, card.CardError, data.DataError) as e:
         sys.exit(f"ask-market: {e}")
+    except (sqlite3.Error, OSError) as e:
+        sys.exit(f"ask-market: can't use the price file {data.DB} ({e}). If it is damaged, delete it and run: ask-market update")
+    except KeyboardInterrupt:
+        sys.exit("\nask-market: stopped")
     if a.json:
         r.pop("rand", None)
         return print(json.dumps({"question": question, "card": c, "assumed": assumed, "result": r}, default=plain, ensure_ascii=False))

@@ -97,7 +97,7 @@ def fetch(symbol, start, end, limiter):
                            "--from", f"{start} 00:00:00", "--to", f"{stop} 23:59:59")
                 break
             except DataError as e:
-                if "session" in str(e).lower() or "logged" in str(e).lower() or attempt == 3:
+                if logged_out(e) or attempt == 3:
                     raise
                 time.sleep(2 ** attempt)
         for c in got["candles"] if isinstance(got, dict) else got:
@@ -107,33 +107,61 @@ def fetch(symbol, start, end, limiter):
     return rows
 
 
+def logged_out(error):
+    return "session" in str(error).lower() or "logged" in str(error).lower()
+
+
+def catch_up(symbol, last, first, end, limiter):
+    """New bars, and whether they replace the old ones. Kite rewrites old prices after a split or bonus,
+    so the last saved day is fetched again: if its close moved, the whole history is fetched again."""
+    if not last:
+        return fetch(symbol, first, end, limiter), True
+    day, close = last
+    rows = fetch(symbol, date.fromisoformat(day), end, limiter)
+    again = next((r[5] for r in rows if r[1] == day), close)
+    if abs(again - close) > 0.001 * close:
+        return fetch(symbol, first, end, limiter), True
+    return rows, False
+
+
 def update(symbols=None, say=print):
     """Fetch what is missing up to yesterday. Today's candle is unfinished."""
     symbols = symbols or EXTRA + list(members())
     end = date.today() - timedelta(days=1)
     first = date.today() - timedelta(days=round(YEARS * 365.25))
     db, limiter, failed, done = connect(), Limiter(GAP), {}, 0
-    last = dict(db.execute("select symbol, max(day) from bars group by symbol"))
-    todo = {}
-    for s in symbols:
-        start = date.fromisoformat(last[s]) + timedelta(days=1) if s in last else first
-        if start <= end:
-            todo[s] = start
+    last = {s: (d, c) for s, d, c in db.execute("select symbol, max(day), c from bars group by symbol")}
+    oldest = db.execute("select min(day) from bars where symbol=?", (INDEX,)).fetchone()[0]
+    if oldest:  # a stock fetched again must cover the same years as the rest
+        first = min(first, date.fromisoformat(oldest))
+    todo = [s for s in symbols if s not in last or last[s][0] < str(end)]
     if todo:
         token(INDEX)  # stop here if Kite is missing or logged out
     with ThreadPoolExecutor(4) as pool:
-        jobs = {pool.submit(fetch, s, start, end, limiter): s for s, start in todo.items()}
-        for job in as_completed(jobs):
-            done += 1
-            try:
-                rows = job.result()
-                with db:
-                    db.executemany("insert or replace into bars values(?,?,?,?,?,?,?)", rows)
-            except DataError as e:
-                failed[jobs[job]] = str(e)
-            if done % 50 == 0 or done == len(jobs):
-                say(f"{done}/{len(jobs)} downloaded")
+        jobs = {pool.submit(catch_up, s, last.get(s), first, end, limiter): s for s in todo}
+        try:
+            for job in as_completed(jobs):
+                done += 1
+                try:
+                    rows, fresh = job.result()
+                    with db:
+                        if fresh and rows:
+                            db.execute("delete from bars where symbol=?", (jobs[job],))
+                        db.executemany("insert or replace into bars values(?,?,?,?,?,?,?)", rows)
+                except DataError as e:
+                    if logged_out(e):
+                        raise
+                    failed[jobs[job]] = str(e)
+                if done % 50 == 0 or done == len(jobs):
+                    say(f"{done}/{len(jobs)} checked")
+        except BaseException:  # logged out or Ctrl+C: what is saved stays, the rest is not tried
+            pool.shutdown(cancel_futures=True)
+            raise
     return failed
+
+
+def latest():
+    return connect().execute("select max(day) from bars where symbol=?", (INDEX,)).fetchone()[0]
 
 
 class Prices:

@@ -152,3 +152,61 @@ def test_a_year_counts_from_the_close_before_it(monkeypatch):
     monkeypatch.setattr(data, "members", lambda: {s: {"name": s, "industry": "IT"} for s in ("INFY", "WIPRO")})
     r = engine.run({"kind": "rank", "measure": "return", "order": "highest", "top": 5, "industry": None, "from": "2022-01-01", "to": None})
     assert [(x["symbol"], round(x["score"], 6)) for x in r["rows"]] == [("INFY", 0.1)] and r["skipped"] == {"no full history": 1}
+
+
+@pytest.fixture
+def shop(monkeypatch, tmp_path):
+    """A pretend Kite with prices that can be changed, and an empty price file."""
+    monkeypatch.setattr(data, "HOME", tmp_path)
+    monkeypatch.setattr(data, "DB", tmp_path / "prices.db")
+    monkeypatch.setattr(data, "GAP", 0)
+    today = np.datetime64(data.date.today())
+    days = [str(d) for d in np.arange(today - np.timedelta64(40, "D"), today)]
+    book = {s: dict.fromkeys(days, 100.0) for s in (data.INDEX, "INFY")}
+    state = {"book": book, "days": days, "hide": 5, "error": None}
+
+    def kite(*a):
+        if state["error"]:
+            raise data.DataError(state["error"])
+        if a[1] == "resolve":
+            return {"matches": [{"tradingsymbol": a[2][4:], "exchange": "NSE", "instrument_token": a[2][4:]}]}
+        arg = dict(zip(a[2::2], a[3::2]))
+        seen = days[:len(days) - state["hide"]]
+        c = book[arg["--instrument-token"]]
+        return {"candles": [[d, c[d], c[d], c[d], c[d], 1] for d in seen if arg["--from"][:10] <= d <= arg["--to"][:10]]}
+
+    monkeypatch.setattr(data, "kite", kite)
+    state["update"] = lambda: data.update([data.INDEX, "INFY"], say=lambda *_: None)
+    state["saved"] = lambda s: dict(data.connect().execute("select day, c from bars where symbol=?", (s,)))
+    return state
+
+
+def test_a_split_replaces_the_old_prices(shop, monkeypatch):
+    assert shop["update"]() == {}
+    assert len(shop["saved"]("INFY")) == 35
+    shop["hide"] = 0
+    monkeypatch.setattr(data, "YEARS", 0.05)  # as if the first download was long ago
+    shop["book"]["INFY"].update({d: 50.0 for d in shop["days"]})  # 1:2 split: Kite halves every old price
+    shop["update"]()
+    assert set(shop["saved"]("INFY").values()) == {50.0} and len(shop["saved"]("INFY")) == 40
+    assert set(shop["saved"](data.INDEX).values()) == {100.0} and len(shop["saved"](data.INDEX)) == 40
+    assert data.latest() == shop["days"][-1]
+
+
+def test_logged_out_stops_and_keeps_what_is_saved(shop):
+    shop["update"]()
+    shop["hide"], shop["error"] = 0, "session expired; run `kite auth login`"
+    with pytest.raises(data.DataError, match="session expired"):
+        shop["update"]()
+    assert len(shop["saved"]("INFY")) == 35
+
+
+def test_a_damaged_price_file_is_a_plain_error(monkeypatch, tmp_path):
+    from ask_market import cli
+    monkeypatch.setattr(data, "HOME", tmp_path)
+    monkeypatch.setattr(data, "DB", tmp_path / "prices.db")
+    (tmp_path / "prices.db").write_text("junk " * 50)
+    data.load.cache_clear()
+    monkeypatch.setattr("sys.argv", ["ask-market", "--card", json.dumps(GOOD)])
+    with pytest.raises(SystemExit, match="can't use the price file"):
+        cli.main()
