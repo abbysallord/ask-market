@@ -45,7 +45,7 @@ Measured on 24 December 2026.
 |---|---|
 | Right card, 40 hidden questions run once | 39 of 40 |
 | Bad questions refused (same 40) | 13 of 13, with no good question refused |
-| Maths against a second, separately written version | 600 random cases, all equal |
+| Maths against a second, separately written version | 582 random cases, all equal |
 | "Finds" a pattern in fake markets that have none | 3.0% of 4,786 |
 | Finds a planted +1% pattern | 54 of 60 |
 | Finds a planted +0.5% pattern | 28 of 60 |
