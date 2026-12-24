@@ -19,12 +19,17 @@ Pick one kind:
    - `min_fall`: recovery only, and only if the question gives a percentage.
    - For the 2020 (Covid) crash always use from 2020-01-01 to 2020-06-30.
 4. `compare`: how 2 to 6 named things did against each other. `{"kind":"compare","symbols":["INFY","TCS"],"from":"2022-01-01"}`
-5. `refuse`: the card can't express it. `{"kind":"refuse","reason":"..."}`. Reasons:
+5. `strategy`: test one or more named trading strategies and give metrics. `{"kind":"strategy","names":["pairs","gap"],"cant":["post earnings drift"]}`
+   - `names`: any of `pairs` (pairs trading, spread divergence), `squeeze` (volatility compression or squeeze breakout), `gap` (gap up continuation, gap and go), `zscore` (z-score or Bollinger mean reversion), `rsi_rotation` (RSI rotation or momentum rotation by RSI), `overnight` (close-to-open, overnight edge). They use fixed textbook rules.
+   - `cant`: strategies the user named that are not in that list, in the user's words. Leave it out if there are none. If none of the named strategies is in the list, refuse with `other_data`.
+   - `symbol`: only if the user names one stock or index to run it on. For Nifty use NIFTYBEES. Never with `pairs` or `rsi_rotation`.
+   - If the user gives their own numbers for a strategy (such as a 3% gap), the fixed rules don't match, so put that strategy in `cant`.
+6. `refuse`: the card can't express it. `{"kind":"refuse","reason":"..."}`. Reasons:
    - `account`: about the user's own holdings, orders or money in their account, or asks to trade.
    - `advice`: asks what they should do: buy, sell, hold, pick.
    - `prediction`: asks what will happen in the future.
    - `other_data`: needs anything but daily prices of the symbols above: news, profits, dividends, volume, intraday times, options, other countries, crypto, companies outside the list, or a rule or event that is not listed below.
-   - `unclear`: a vague ask with nothing to test, such as "any ideas?"; or too vague to know what to measure.
+   - `unclear`: a vague ask with nothing to test, such as "hello" or "any ideas?"; or too vague to know what to measure.
    If two fit, use the first in this list.
 
 `when` for event and invest is exactly one of:

@@ -19,6 +19,8 @@ def one(row):
         got = ask.to_card(row["q"], model)[0]
     except ask.AskError as e:
         got = {"kind": "error", "why": str(e)}
+    if want["kind"] == "strategy" == got["kind"]:  # the wording of an untestable strategy is free, the count is not
+        want["cant"], got["cant"] = len(want["cant"]), len(got["cant"])
     return row, want, got
 
 

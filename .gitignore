@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 *.db
 uv.lock
+evals/all.jsonl

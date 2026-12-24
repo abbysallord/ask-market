@@ -3,6 +3,7 @@ from datetime import date
 from functools import lru_cache
 
 from . import data
+from .strategies import NAMES as STRATEGIES
 
 # Union Budget days, full budgets only (the 2019 and 2024 interim budgets are left out).
 EVENTS = {"budget": ["2017-02-01", "2018-02-01", "2019-07-05", "2020-02-01", "2021-02-01", "2022-02-01",
@@ -27,6 +28,16 @@ TRIGGERS = {
     "cross_below": {"short": (int, 2, 400), "long": (int, 3, 500)},
     "new_high": {"days": (int, 2, 1000)}, "new_low": {"days": (int, 2, 1000)},
     "weekday": {"day": DAYS}, "month": {"month": MONTHS}, "event": {"name": list(EVENTS)},
+}
+
+
+NEXT = {
+    "advice": ["which stocks gave the best returns this year?", "test RSI rotation, z-score and breakout strategies"],
+    "prediction": ["what does Nifty usually do after a new 52-week high?", "is there really a December rally in Nifty?"],
+    "account": ["compare Infosys, TCS and Wipro since 2022"],
+    "other_data": ["test pairs trading, gap and close-to-open strategies", "what does TCS do after falling 5% in a day?"],
+    "unclear": ["if I'd put 5000 in Nifty every time it fell 2%, would I beat a monthly SIP?",
+                "test RSI rotation, pairs trading and z-score strategies", "which stocks recovered fastest after the 2020 crash?"],
 }
 
 
@@ -101,7 +112,8 @@ def trigger(w):
 
 
 FIELDS = {"event": {"symbol", "signal", "when", "hold"}, "invest": {"symbol", "signal", "when", "amount"},
-          "rank": {"measure", "order", "top", "industry", "min_fall"}, "compare": {"symbols"}, "refuse": {"reason"}}
+          "rank": {"measure", "order", "top", "industry", "min_fall"}, "compare": {"symbols"},
+          "strategy": {"names", "symbol", "cant"}, "refuse": {"reason"}}
 
 
 def check(card):
@@ -131,6 +143,18 @@ def check(card):
             out["hold"] = None if whole else number("hold", card.get("hold", default), int, 1, 500)
         else:
             out["amount"] = number("amount", card.get("amount", 5000), float, 1, 1e9)
+    elif kind == "strategy":
+        picked = card.get("names")
+        if not isinstance(picked, list) or not picked or any(n not in STRATEGIES for n in picked):
+            raise CardError(f"names must list some of: {', '.join(STRATEGIES)}")
+        out["names"] = [n for n in STRATEGIES if n in picked]
+        out["symbol"] = symbol(card["symbol"]) if card.get("symbol") else None
+        if out["symbol"] and {"pairs", "rsi_rotation"} & set(picked):
+            raise CardError("pairs and rsi_rotation need many stocks, so leave out symbol")
+        cant = card.get("cant") or []
+        if not isinstance(cant, list) or any(not isinstance(x, str) or len(x) > 60 for x in cant):
+            raise CardError("cant must list short names")
+        out["cant"] = sorted(" ".join(x.split()) for x in cant)[:10]
     elif kind == "compare":
         syms = card.get("symbols")
         if not isinstance(syms, list) or not 2 <= len(syms) <= 6:
@@ -201,6 +225,9 @@ def words(c):
         if c["when"]["type"] == "weekday":
             return f"How {c['symbol']} did over {n} starting {w}, {span}. Compare with any {n}."
         return f"How {c['symbol']} did in the {n} after {w}, {span}. Compare with any {n}."
+    if c["kind"] == "strategy":
+        n = len(c["names"])
+        return f"{n} strateg{'ies' if n > 1 else 'y'} on {c['symbol'] or 'the stocks in today' + chr(39) + 's Nifty 500'}, {span}. Compare with just holding."
     if c["kind"] == "compare":
         return f"Compare {', '.join(c['symbols'])} {span}: return, swings and biggest fall."
     group = f"{c['industry']} stocks in the Nifty 500" if c["industry"] else "Nifty 500 stocks"

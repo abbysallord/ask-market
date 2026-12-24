@@ -311,5 +311,8 @@ def suspects(card, r):
 def run(card):
     if card["kind"] == "refuse":
         return {"verdict": "CAN'T ANSWER THIS"}
+    if card["kind"] == "strategy":
+        from . import strategies
+        return strategies.run(card)
     r = {"event": event, "invest": invest, "rank": rank, "compare": compare}[card["kind"]](card)
     return {**r, "suspects": suspects(card, r)}

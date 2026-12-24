@@ -1,0 +1,14 @@
+{"q": "use the following strategies over past years data and give metrics: Pairs trading divergence, valatility compression breakout, post earnings drift, intraday gap continuation, z-score mean reversion, rsi rotation momentum, close-to-open edge", "card": {"kind": "strategy", "names": ["pairs", "squeeze", "gap", "zscore", "rsi_rotation", "overnight"], "cant": ["*"]}, "by": "mine"}
+{"q": "backtest pairs trading", "card": {"kind": "strategy", "names": ["pairs"]}, "by": "mine"}
+{"q": "does gap and go work on indian stocks since 2020?", "card": {"kind": "strategy", "names": ["gap"], "from": "2020-01-01"}, "by": "mine"}
+{"q": "compare rsi rotation and z score mean reversion strategies in 2023", "card": {"kind": "strategy", "names": ["rsi_rotation", "zscore"], "from": "2023-01-01", "to": "2023-12-31"}, "by": "mine"}
+{"q": "run the overnight strategy on Reliance", "card": {"kind": "strategy", "names": ["overnight"], "symbol": "RELIANCE"}, "by": "mine"}
+{"q": "bollinger squeeze breakout on nifty, how did it do", "card": {"kind": "strategy", "names": ["squeeze"], "symbol": "NIFTYBEES"}, "by": "mine"}
+{"q": "buy at close sell at next open, is there any edge", "card": {"kind": "strategy", "names": ["overnight"]}, "by": "mine"}
+{"q": "test an iron condor strategy on nifty", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "backtest ORB 15 min strategy", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "sharpe ratio of mean reversion vs momentum rotation", "card": {"kind": "strategy", "names": ["zscore", "rsi_rotation"]}, "by": "mine"}
+{"q": "test pairs trading and covered calls", "card": {"kind": "strategy", "names": ["pairs"], "cant": ["*"]}, "by": "mine"}
+{"q": "which of these strategies should I use with my 50k: pairs or gap?", "card": {"kind": "refuse", "reason": "advice"}, "by": "mine"}
+{"q": "does buying a 3% gap up work better than z-score?", "card": {"kind": "strategy", "names": ["zscore"], "cant": ["*"]}, "by": "mine"}
+{"q": "hello", "card": {"kind": "refuse", "reason": "unclear"}, "by": "mine"}

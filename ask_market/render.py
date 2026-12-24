@@ -5,7 +5,9 @@ from datetime import date
 
 import numpy as np
 
+from .card import NEXT
 from .engine import MIN_CASES
+from .strategies import HELD, NAMES, SAME_DAY
 
 WIDTH = 74
 GOOD, BAD, NOTE = "1;32", "1;31", "1;33"
@@ -131,7 +133,37 @@ def rank(c, r):
 def compare(c, r):
     out = [f"  {'':<14}{'Return':>10}{'Swings':>12}{'Biggest fall':>16}"]
     out += [f"  {x['symbol']:<14}{x['return'] * 100:>+9.0f}%{x['volatility'] * 100:>9.0f}%/yr{x['max_fall'] * 100:>15.0f}%" for x in r["rows"]]
-    return out, [f"Prices from {nice(r['first'])} to {nice(r['last'])}. Dividends are left out."]
+    return out, ["Dividends are left out."]
+
+
+def strategy(c, r):
+    row = lambda n, x, extra="": f"  {n:<27}{x['yearly'] * 100:>+7.1f}%{x['max_fall'] * 100:>10.0f}%{x['sharpe']:>8.2f}{extra}"
+    out = [paint(f"  {'After costs':<27}{'Per year':>8}{'Worst':>11}{'Sharpe':>8}{'Trades':>9}{'Won':>6}", "2")]
+    for x in r["rows"]:
+        won = f"{x['trades']:>9,}{x['winners'] * 100:>5.0f}%" if x["trades"] else f"{'daily':>9}{'-':>6}"
+        out.append(paint(row(NAMES[x["name"]][0], x, won), GOOD if x["beats"] else BAD if x["yearly"] < 0 else "0"))
+    out += ["", row("Just holding it" if c["symbol"] else "Just holding all of them", r["hold"])]
+    if not c["symbol"]:
+        out.append(row("Nifty 50", r["index"]))
+    good = [NAMES[x["name"]][0] for x in r["rows"] if x["beats"]]
+    out += [""] + [paint(x, "1") for x in wrap(f"Beat just holding, and held up when checked: {', '.join(good) or 'none of them'}.")]
+    for x in r["rows"]:
+        if x["both_halves"] and not x["beats"]:
+            out += wrap(f"{NAMES[x['name']][0]} looks like a winner, but on the {r['old_stocks']} stocks listed the whole time it made "
+                        f"{pct(x['old_yearly'], 1)} a year against {pct(r['old_hold'], 1)} for holding them. That points to hindsight.")
+    lost = [x for x in r["rows"] if x["before_costs"] > 0.05 and x["yearly"] < 0]
+    for x in lost:
+        out += wrap(f"{NAMES[x['name']][0]} made {pct(x['before_costs'], 0)} a year before costs. Costs ate all of it.")
+    for x in c["cant"]:
+        out += wrap(f"Couldn't test: {x}. Needs data or rules this tool doesn't have.")
+    notes = [f"{NAMES[x['name']][0]}: {NAMES[x['name']][1]}." for x in r["rows"]] if len(r["rows"]) <= 2 else \
+        ["Fixed textbook rules, written down before seeing any result. They are in docs/MATHS.md."]
+    if not c["symbol"]:
+        notes.append("These are today's Nifty 500 companies, so past winners are baked in. Expect less in real life.")
+    notes.append(f"Costs assumed: {HELD * 100:.2f}% per round trip, {SAME_DAY * 100:.2f}% if sold the same day. Real trades also move the price, most of all at the open.")
+    if "pairs" in c["names"]:
+        notes.append("Holding a short overnight needs futures, which many of these stocks don't have.")
+    return out, notes
 
 
 def screen(question, words, assumed, c, r, asked=0):
@@ -139,15 +171,18 @@ def screen(question, words, assumed, c, r, asked=0):
     if question:
         out += [paint(x, "1") for x in wrap(question)] + [""]
     if c["kind"] == "refuse":
-        out += ["  " + paint("CAN'T ANSWER THIS", NOTE)] + wrap(words) + [""]
+        out += ["  " + paint("CAN'T ANSWER THIS", NOTE)] + wrap(words) + ["", "  Try one of these:"]
+        out += [paint(f'  ask-market "{q}"', "36") for q in NEXT[c["reason"]]] + [""]
         return finish(out)
+    if r.get("last"):
+        out += [paint(f"  Prices from Kite CLI, {nice(r['first'])} to {nice(r['last'])}", "36")]
     out += [paint(x, "2") for x in wrap("What I tested: " + words)]
     for a in assumed[:3]:
         out += [paint(x, "2") for x in wrap("I assumed: " + str(a))]
-    body, notes = {"event": event, "invest": invest, "rank": rank, "compare": compare}[c["kind"]](c, r)
+    body, notes = {"event": event, "invest": invest, "rank": rank, "compare": compare, "strategy": strategy}[c["kind"]](c, r)
     v = r["verdict"]
     out += [""]
-    if v not in ("RANKED", "COMPARED"):
+    if v not in ("RANKED", "COMPARED", "TESTED"):
         code = GOOD if v.startswith(("HIGHER", "YES")) else BAD if v.startswith(("LOWER", "NO,")) else NOTE
         out += ["  " + paint(v, code), ""]
     out += body + [""]
@@ -157,7 +192,7 @@ def screen(question, words, assumed, c, r, asked=0):
         notes.append(f"You've now tested {asked} patterns. Test 20 and about one will look real by luck.")
     for n in notes:
         out += [paint(x, "2") for x in wrap(n, "  · ", "    ")]
-    out += [paint(x, "2") for x in wrap("Daily prices from your own Kite CLI login. Not investment advice.", "  · ", "    ")]
+    out += [paint(x, "2") for x in wrap("Daily prices only. Not investment advice.", "  · ", "    ")]
     return finish(out + [""])
 
 
