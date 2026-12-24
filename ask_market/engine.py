@@ -236,11 +236,12 @@ def recovery(p, card):
             "back": str(p.days[idx[low] + after[0]]) if len(after) else None}
 
 
-def stats(p, card):
+def stats(p, card, before=True):
+    """Counts from the close before the first day, so the first day's move is included."""
     idx = np.flatnonzero(within(card, p))
     if len(idx) < 20:
         return None
-    c = p.c[idx]
+    c = p.c[max(idx[0] - before, 0):idx[-1] + 1]
     return {"return": float(c[-1] / c[0] - 1), "volatility": float(np.diff(np.log(c)).std(ddof=1) * math.sqrt(252)),
             "max_fall": max_fall(c), "first": str(p.days[idx[0]]), "last": str(p.days[idx[-1]])}
 
@@ -248,10 +249,11 @@ def stats(p, card):
 def rank(card):
     rows, skipped = [], {"no full history": 0, "smaller fall": 0, "not back yet": 0}
     ref = data.load(data.INDEX)
-    days = ref.days[within(card, ref)]
-    if not len(days):
+    inside = np.flatnonzero(within(card, ref))
+    if not len(inside):
         raise data.DataError("no prices in those dates")
-    first = days[0]
+    days = ref.days[inside]
+    first = days[0] if card["measure"] == "recovery" else ref.days[max(inside[0] - 1, 0)]
     for sym, m in data.members().items():
         if card["industry"] and m["industry"] != card["industry"]:
             continue
@@ -286,10 +288,11 @@ def rank(card):
 def compare(card):
     ps = [data.load(s) for s in card["symbols"]]
     start = max(p.days[0] for p in ps)
-    shared = {**card, "from": max(card["from"] or "0001-01-01", str(start))}
+    before = bool(card["from"]) and str(start) < card["from"]  # everyone has a close to count from
+    shared = {**card, "from": card["from"] if before else str(start)}
     rows = []
     for p in ps:
-        if not (s := stats(p, shared)):
+        if not (s := stats(p, shared, before)):
             raise data.DataError("not enough prices in those dates")
         rows.append({"symbol": p.symbol, **s})
     return {"rows": rows, "first": rows[0]["first"], "last": rows[0]["last"], "verdict": "COMPARED"}

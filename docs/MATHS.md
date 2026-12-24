@@ -25,9 +25,12 @@ Buy at `o[i+1]` after every trigger `i` (overlaps are fine) if bar `i+1` is allo
 Monthly: the same total, split equally over the first allowed bar of every calendar month, bought at the open.
 
 ## compare and rank
-- return: last allowed close over first allowed close, minus 1
-- volatility: standard deviation (n-1) of daily log returns, times sqrt(252)
-- max_fall: the lowest value of close over highest close so far, minus 1
+The start bar is the last bar before the first allowed bar, so a year's return counts its first day, the way published returns do. If there is no earlier bar, the start bar is the first allowed bar.
+- return: last allowed close over the start bar's close, minus 1
+- volatility: standard deviation (n-1) of daily log returns from the start bar to the last allowed bar, times sqrt(252)
+- max_fall: the lowest value of close over highest close so far, minus 1, from the start bar to the last allowed bar
+
+In a comparison, if any of the stocks has no bar before `from`, all of them start on the first day that every one of them has traded, and that day is the start bar for all. In a ranking, stocks whose first bar is after the Nifty 50's start bar are left out.
 - recovery: find the bar with the lowest `close / highest close so far` in the window (the low). The old high is the highest close in the window up to that bar. Recovery is the number of bars from the low to the first close at or above the old high, looking past the window's end.
 
 ## strategy

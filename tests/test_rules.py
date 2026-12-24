@@ -135,3 +135,20 @@ def test_bars_stay_on_screen_after_a_big_loss():
          "busiest": 2020, "verdict": "NO, BEHIND MONTHLY", "gap_without_busiest": -0.2, "beats_random": 0.1}
     body, _ = render.invest(c, r)
     assert max(len(re.sub(r"\033\[[\d;]*m", "", x)) for x in body) <= render.WIDTH
+
+
+def test_a_year_counts_from_the_close_before_it(monkeypatch):
+    days = np.arange("2021-12-01", "2022-04-01", dtype="datetime64[D]")
+    x = np.where(days < np.datetime64("2022-01-01"), 100.0, 110.0)
+    late = np.arange("2022-01-10", "2022-04-01", dtype="datetime64[D]")
+    y = np.linspace(50, 60, len(late))
+    book = {"INFY": data.Prices("INFY", days, x, x, x, x), "TCS": data.Prices("TCS", days, x, x, x, x),
+            "NIFTY 50": data.Prices("NIFTY 50", days, x, x, x, x), "WIPRO": data.Prices("WIPRO", late, y, y, y, y)}
+    monkeypatch.setattr(data, "load", book.__getitem__)
+    ask_for = lambda *s: {x["symbol"]: x["return"] for x in engine.run(card.check(
+        {"kind": "compare", "symbols": list(s), "from": "2022-01-01"}))["rows"]}
+    assert ask_for("INFY", "TCS") == pytest.approx({"INFY": 0.1, "TCS": 0.1})
+    assert ask_for("INFY", "WIPRO") == pytest.approx({"INFY": 0.0, "WIPRO": 0.2})  # both from Wipro's first day
+    monkeypatch.setattr(data, "members", lambda: {s: {"name": s, "industry": "IT"} for s in ("INFY", "WIPRO")})
+    r = engine.run({"kind": "rank", "measure": "return", "order": "highest", "top": 5, "industry": None, "from": "2022-01-01", "to": None})
+    assert [(x["symbol"], round(x["score"], 6)) for x in r["rows"]] == [("INFY", 0.1)] and r["skipped"] == {"no full history": 1}

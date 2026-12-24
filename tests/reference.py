@@ -432,42 +432,39 @@ def invest(bars, w, amount, frm, to, signal_bars=None):
 
 
 def stats(bars, frm, to):
-    first, last = first_last_allowed(bars, frm, to)
-    if first is None:
-        return None, None, None
+    allowed = [
+        i
+        for i, (day, _o, _c) in enumerate(bars)
+        if (frm is None or day >= frm) and (to is None or day <= to)
+    ]
+    if not allowed:
+        return (None, None, None)
 
-    ret = bars[last][2] / bars[first][2] - 1.0
+    first = allowed[0]
+    last = allowed[-1]
+    start = first - 1 if first else first
+    closes = [bars[i][2] for i in range(start, last + 1)]
 
-    rets = []
-    i = first + 1
-    while i <= last:
-        rets.append(math.log(bars[i][2] / bars[i - 1][2]))
-        i = i + 1
-    if len(rets) < 2:
+    ret = closes[-1] / closes[0] - 1
+
+    logs = [math.log(closes[i] / closes[i - 1]) for i in range(1, len(closes))]
+    if len(logs) < 2:
         vol = 0.0
     else:
-        m = mean(rets)
-        ss = 0.0
-        k = 0
-        while k < len(rets):
-            d = rets[k] - m
-            ss = ss + d * d
-            k = k + 1
-        vol = math.sqrt(ss / (len(rets) - 1)) * math.sqrt(252.0)
+        n = len(logs)
+        mean = sum(logs) / n
+        vol = math.sqrt(sum((x - mean) ** 2 for x in logs) / (n - 1)) * math.sqrt(252)
 
-    hi = bars[first][2]
+    peak = closes[0]
     max_fall = 0.0
-    i = first
-    while i <= last:
-        c = bars[i][2]
-        if c > hi:
-            hi = c
-        fall = c / hi - 1.0
+    for c in closes:
+        if c > peak:
+            peak = c
+        fall = c / peak - 1.0
         if fall < max_fall:
             max_fall = fall
-        i = i + 1
 
-    return ret, vol, max_fall
+    return (ret, vol, max_fall)
 
 
 def recovery(bars, frm, to):
