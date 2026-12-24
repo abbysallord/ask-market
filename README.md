@@ -2,6 +2,14 @@
 
 Ask a question about Indian stocks in plain words. Get an answer worked out from real prices, with the reasons not to trust it too much.
 
+It uses [Kite CLI](https://github.com/zerodha/kite-cli) for prices and Claude to read the question. It is not made by or linked to Zerodha.
+
+![Six strategies tested on ten years of prices: none of them beat just holding](docs/screenshot.png)
+
+It knows six well-known strategies, with fixed textbook rules, and it checks a winner again on only the older stocks to catch hindsight.
+
+You can ask simpler things too:
+
 ```
 $ ask-market "If I'd put 5000 in Nifty every time it fell 2%, would I beat a monthly SIP?"
 
@@ -15,15 +23,13 @@ $ ask-market "If I'd put 5000 in Nifty every time it fell 2%, would I beat a mon
   24 of them were in 2020. Leave 2020 out and it ends 8.2% behind.
 ```
 
-It uses [Kite CLI](https://github.com/zerodha/kite-cli) for prices and Claude to read the question. It is not made by or linked to Zerodha.
-
-Or test well-known strategies side by side:
+More to try:
 
 ```
-$ ask-market "test pairs trading, squeeze breakout, gap continuation, z-score, RSI rotation and close-to-open"
+ask-market "what does TCS do after falling 5% in a day?"
+ask-market "which stocks recovered fastest after the 2020 crash?"
+ask-market "compare Infosys, TCS and Wipro since 2022"
 ```
-
-It knows six, with fixed textbook rules, and it checks a winner again on only the older stocks to catch hindsight.
 
 ## Set up
 
@@ -56,7 +62,7 @@ Measured on 24 December 2026.
 | Right card, 40 hidden questions run once | 39 of 40 |
 | Right card, 14 strategy questions added later | 14 of 14 |
 | Bad questions refused (same 40) | 13 of 13, with no good question refused |
-| Maths against a second, separately written version | 582 random cases, all equal |
+| Maths against a second version written by Grok | 582 random cases, all equal |
 | Strategies against a second version by Grok | 96 random markets, all equal |
 | "Finds" a pattern in fake markets that have none | 3.0% of 4,786 |
 | Finds a planted +1% pattern | 54 of 60 |
