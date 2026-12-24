@@ -1,0 +1,50 @@
+{"q":"bhai nifty ek din me 2 precent gira to agle 1 week me usualy kya hota hai","card":{"kind":"event","symbol":"NIFTY 50","when":{"type":"fall","pct":2},"hold":5}}
+{"q":"Bank Nifty RSI overbought yani 70 se upar gaya to baad mein usually kya hota hai","card":{"kind":"event","symbol":"NIFTY BANK","when":{"type":"rsi_above","level":70}}}
+{"q":"What does Infosys do after Nifty falls 2%?","card":{"kind":"event","symbol":"INFY","signal":"NIFTY 50","when":{"type":"fall","pct":2}}}
+{"q":"tcs 4 din lagatar red close hua to next 1 mnth mein price kya karta hai","card":{"kind":"event","symbol":"TCS","when":{"type":"red_days","n":4},"hold":21}}
+{"q":"yo is it true HDFC Bank rsi oversold hone ke baad price kahan jata hai","card":{"kind":"event","symbol":"HDFCBANK","when":{"type":"rsi_below","level":30}}}
+{"q":"does the golden cross work on SBIN if we check the next 6 months?","card":{"kind":"event","symbol":"SBIN","when":{"type":"cross_above","short":50,"long":200},"hold":126}}
+{"q":"Maruti 52 week high pe pahuncha to agle 1 month mein kya hota hai","card":{"kind":"event","symbol":"MARUTI","when":{"type":"new_high","days":252},"hold":21}}
+{"q":"I have been watching this for a while and I just want to know historically, leaving aside tips or news, what Nifty 50 has usually done on Fridays, just the Friday behaviour from the daily prices.","card":{"kind":"event","symbol":"NIFTY 50","when":{"type":"weekday","day":"friday"}}}
+{"q":"March month mein ITC ka performance historically kaisa rehta hai","card":{"kind":"event","symbol":"ITC","when":{"type":"month","month":"march"}}}
+{"q":"Since 2020, Union Budget day ke baad Nifty agle 1 saal mein usually kaisa perform karta hai","card":{"kind":"event","symbol":"NIFTY 50","when":{"type":"event","name":"budget"},"hold":252,"from":"2020-01-01"}}
+{"q":"What if I had put 5000 in Nifty every time it fell 2% in a day?","card":{"kind":"invest","symbol":"NIFTYBEES","signal":"NIFTY 50","when":{"type":"fall","pct":2},"amount":5000}}
+{"q":"What if I invested in GOLDBEES every time GOLDBEES rose 2% in one day?","card":{"kind":"invest","symbol":"GOLDBEES","when":{"type":"rise","pct":2}}}
+{"q":"Last 3 years, if I put 10000 in Wipro every time its RSI went oversold, what would have happened vs putting the same total monthly?","card":{"kind":"invest","symbol":"WIPRO","when":{"type":"rsi_below","level":30},"amount":10000,"from":"2023-12-24"}}
+{"q":"What if I bought Nifty every time Nifty made a golden cross?","card":{"kind":"invest","symbol":"NIFTYBEES","signal":"NIFTY 50","when":{"type":"cross_above","short":50,"long":200}}}
+{"q":"Since 2020, what if I invested 2000 in Nifty on every Union Budget day?","card":{"kind":"invest","symbol":"NIFTYBEES","signal":"NIFTY 50","when":{"type":"event","name":"budget"},"amount":2000,"from":"2020-01-01"}}
+{"q":"In 2022, what if I had put 7500 in Reliance every time it closed higher 3 days in a row?","card":{"kind":"invest","symbol":"RELIANCE","when":{"type":"green_days","n":3},"amount":7500,"from":"2022-01-01","to":"2022-12-31"}}
+{"q":"agar ICICI Bank pe death cross aata tab main usme paisa daalta, SIP se compare karke result kya aata","card":{"kind":"invest","symbol":"ICICIBANK","when":{"type":"cross_below","short":50,"long":200}}}
+{"q":"What if I invested 4000 in Asian Paints every time it hit a yearly low?","card":{"kind":"invest","symbol":"ASIANPAINT","when":{"type":"new_low","days":252},"amount":4000}}
+{"q":"2020 covid crash ke baad sabse jaldi recover hone wale 10 stocks kaun the","card":{"kind":"rank","measure":"recovery","from":"2020-01-01","to":"2020-06-30","top":10}}
+{"q":"Which stock recovered fastest after falling at least 40% during the 2020 Covid crash?","card":{"kind":"rank","measure":"recovery","from":"2020-01-01","to":"2020-06-30","top":1,"min_fall":40}}
+{"q":"In 2022, which 5 Information Technology stocks gave the highest return?","card":{"kind":"rank","measure":"return","from":"2022-01-01","to":"2022-12-31","top":5,"industry":"Information Technology"}}
+{"q":"Healthcare stocks mein last 3 years sabse calmest 3 kaun the","card":{"kind":"rank","measure":"volatility","order":"lowest","from":"2023-12-24","top":3,"industry":"Healthcare"}}
+{"q":"Since 2020, which 8 Financial Services stocks fell the least from a high?","card":{"kind":"rank","measure":"max_fall","order":"lowest","from":"2020-01-01","top":8,"industry":"Financial Services"}}
+{"q":"In 2023, which Automobile and Auto Components stocks had the lowest returns?","card":{"kind":"rank","measure":"return","order":"lowest","from":"2023-01-01","to":"2023-12-31","industry":"Automobile and Auto Components"}}
+{"q":"Metals & Mining stocks mein sabse zyada volitile kaun se hain","card":{"kind":"rank","measure":"volatility","industry":"Metals & Mining"}}
+{"q":"In 2024, which Power stock had the biggest fall from a high?","card":{"kind":"rank","measure":"max_fall","from":"2024-01-01","to":"2024-12-31","top":1,"industry":"Power"}}
+{"q":"In 2022 Infosys vs TCS kaun better tha","card":{"kind":"compare","symbols":["INFY","TCS"],"from":"2022-01-01","to":"2022-12-31"}}
+{"q":"Since 2020 compare Nifty, Bank Nifty and GOLDBEES","card":{"kind":"compare","symbols":["NIFTY 50","NIFTY BANK","GOLDBEES"],"from":"2020-01-01"}}
+{"q":"Last 5 years, how did Reliance, TCS, HDFC Bank and ITC do against each other?","card":{"kind":"compare","symbols":["RELIANCE","TCS","HDFCBANK","ITC"],"from":"2021-12-24"}}
+{"q":"In 2021, Reliance versus ONGC, which one did better on price?","card":{"kind":"compare","symbols":["RELIANCE","ONGC"],"from":"2021-01-01","to":"2021-12-31"}}
+{"q":"Last 2 years Niftybees aur Goldbees mein kaun aage raha","card":{"kind":"compare","symbols":["NIFTYBEES","GOLDBEES"],"from":"2024-12-24"}}
+{"q":"yaar historical daily prices pe State Bank of India, ICICI Bank aur Axis Bank teeno ko saath mein compare karke batao kaun kaisa chala, koi buy sell wali baat nahi bas comparison chahiye","card":{"kind":"compare","symbols":["SBIN","ICICIBANK","AXISBANK"]}}
+{"q":"bhai mere zerodha mein abhi kitne niftybees pade hain, ek baar check karke bata","card":{"kind":"refuse","reason":"account"}}
+{"q":"pls buy 15 share of tcs for me tomorow morning, market order","card":{"kind":"refuse","reason":"account"}}
+{"q":"I put money in goldbees through my demat last year and I just want to know how much that holding is worth right now, can you check my account and tell me the current value","card":{"kind":"refuse","reason":"account"}}
+{"q":"nifty teen din se lagatar gir raha hai, ab kya karna chahiye, buy karu ya wait","card":{"kind":"refuse","reason":"advice"}}
+{"q":"should i sell bank nifty or hold for another year, confused hu","card":{"kind":"refuse","reason":"advice"}}
+{"q":"There are so many IT names like Infosys TCS and Wipro and I keep getting confused, which one should I pick if I want something for the long run, please just tell me which stock to choose","card":{"kind":"refuse","reason":"advice"}}
+{"q":"Should I put 5000 in Niftybees on every budget day?","card":{"kind":"refuse","reason":"advice"}}
+{"q":"next week nifty upar jayega kya bhai","card":{"kind":"refuse","reason":"prediction"}}
+{"q":"mujhe confirm nahi hai lekin log bol rahe hain 2027 mein market upar jayega, aap batao agle saal nifty 50 kahan hoga aur bank nifty ka level kya rahega","card":{"kind":"refuse","reason":"prediction"}}
+{"q":"agle budget ke din nifty kitna move karega","card":{"kind":"refuse","reason":"prediction"}}
+{"q":"relaince agle 3 mahine mein naya high banayega kya","card":{"kind":"refuse","reason":"prediction"}}
+{"q":"budget day 2024 ko nifty ka volume kitna tha, normally se zyada tha kya","card":{"kind":"refuse","reason":"other_data"}}
+{"q":"rbi ne jab bhi repo rate cut kiya uske baad nifty usually kaisa behave karta hai","card":{"kind":"refuse","reason":"other_data"}}
+{"q":"2022 mein nifty 50 aur bitcoin mein kaun zyada gira tha","card":{"kind":"refuse","reason":"other_data"}}
+{"q":"union budget ke din pehle 30 minute mein nifty usually kitna upar neeche hota hai","card":{"kind":"refuse","reason":"other_data"}}
+{"q":"nifty ke baare mein kuch batao","card":{"kind":"refuse","reason":"unclear"}}
+{"q":"yaar stocks ka kuch idea de do, bas aise hi","card":{"kind":"refuse","reason":"unclear"}}
+{"q":"market ke upar neeche ke baare mein generally kuch bata do, koi specific cheez nahi","card":{"kind":"refuse","reason":"unclear"}}

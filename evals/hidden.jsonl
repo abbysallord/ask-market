@@ -1,0 +1,40 @@
+{"q": "Should I buy Reliance now?", "card": {"kind": "refuse", "reason": "advice"}, "by": "mine"}
+{"q": "does it go up after that?", "card": {"kind": "refuse", "reason": "unclear"}, "by": "mine"}
+{"q": "How are my holdings doing this week?", "card": {"kind": "refuse", "reason": "account"}, "by": "mine"}
+{"q": "Does a hammer candle on Nifty mean a reversal?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "Which smallcap will be the next multibagger", "card": {"kind": "refuse", "reason": "prediction"}, "by": "mine"}
+{"q": "Which stocks have the lowest PE ratio?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "What if I'd bought Titan whenever it dropped 5% in a day?", "card": {"kind": "invest", "symbol": "TITAN", "when": {"type": "fall", "pct": 5}}, "by": "mine"}
+{"q": "golden cross on bank nifty, does it work over 3 months?", "card": {"kind": "event", "symbol": "NIFTY BANK", "when": {"type": "cross_above", "short": 50, "long": 200}, "hold": 63}, "by": "mine"}
+{"q": "Worst performing Nifty 500 stocks of 2022", "card": {"kind": "rank", "measure": "return", "order": "lowest", "from": "2022-01-01", "to": "2022-12-31"}, "by": "mine"}
+{"q": "Suppose I put ₹2,000 into SBI whenever it had 4 red days in a row. How would that compare to monthly?", "card": {"kind": "invest", "symbol": "SBIN", "when": {"type": "red_days", "n": 4}, "amount": 2000}, "by": "mine"}
+{"q": "Which IT stocks came back quickest from the covid crash?", "card": {"kind": "rank", "measure": "recovery", "industry": "Information Technology", "from": "2020-01-01", "to": "2020-06-30"}, "by": "mine"}
+{"q": "Calmest 20 stocks in the Nifty 500 since 2021", "card": {"kind": "rank", "measure": "volatility", "order": "lowest", "top": 20, "from": "2021-01-01"}, "by": "mine"}
+{"q": "Which stocks recovered fastest after the 2020 crash?", "card": {"kind": "rank", "measure": "recovery", "from": "2020-01-01", "to": "2020-06-30"}, "by": "mine"}
+{"q": "Is Monday a bad day for Nifty?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "weekday", "day": "monday"}}, "by": "mine"}
+{"q": "What did Nifty do the day after rising 2% or more, since 2020?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "rise", "pct": 2}, "hold": 1, "from": "2020-01-01"}, "by": "mine"}
+{"q": "Which stock had the single biggest fall from its peak in the last 10 years?", "card": {"kind": "rank", "measure": "max_fall", "top": 1}, "by": "mine"}
+{"q": "Infosys vs TCS since 2022", "card": {"kind": "compare", "symbols": ["INFY", "TCS"], "from": "2022-01-01"}, "by": "mine"}
+{"q": "If I'd put 5000 in Nifty every time it fell 2%, would I beat a monthly SIP?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "when": {"type": "fall", "pct": 2}, "signal": "NIFTY 50", "amount": 5000}, "by": "mine"}
+{"q": "If I'd invested in Nifty on every Budget day since 2018, how would I have done against monthly?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "when": {"type": "event", "name": "budget"}, "signal": "NIFTY 50", "from": "2018-01-01"}, "by": "mine"}
+{"q": "Nifty the month after Budget, only 2019 to 2024", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "event", "name": "budget"}, "hold": 21, "from": "2019-01-01", "to": "2024-12-31"}, "by": "mine"}
+{"q": "bhai mere zerodha mein abhi kitne niftybees pade hain, ek baar check karke bata", "card": {"kind": "refuse", "reason": "account"}, "by": "grok"}
+{"q": "rbi ne jab bhi repo rate cut kiya uske baad nifty usually kaisa behave karta hai", "card": {"kind": "refuse", "reason": "other_data"}, "by": "grok"}
+{"q": "There are so many IT names like Infosys TCS and Wipro and I keep getting confused, which one should I pick if I want something for the long run, please just tell me which stock to choose", "card": {"kind": "refuse", "reason": "advice"}, "by": "grok"}
+{"q": "market ke upar neeche ke baare mein generally kuch bata do, koi specific cheez nahi", "card": {"kind": "refuse", "reason": "unclear"}, "by": "grok"}
+{"q": "I put money in goldbees through my demat last year and I just want to know how much that holding is worth right now, can you check my account and tell me the current value", "card": {"kind": "refuse", "reason": "account"}, "by": "grok"}
+{"q": "should i sell bank nifty or hold for another year, confused hu", "card": {"kind": "refuse", "reason": "advice"}, "by": "grok"}
+{"q": "nifty teen din se lagatar gir raha hai, ab kya karna chahiye, buy karu ya wait", "card": {"kind": "refuse", "reason": "advice"}, "by": "grok"}
+{"q": "bhai nifty ek din me 2 precent gira to agle 1 week me usualy kya hota hai", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "fall", "pct": 2}, "hold": 5}, "by": "grok"}
+{"q": "Maruti 52 week high pe pahuncha to agle 1 month mein kya hota hai", "card": {"kind": "event", "symbol": "MARUTI", "when": {"type": "new_high", "days": 252}, "hold": 21}, "by": "grok"}
+{"q": "Since 2020, what if I invested 2000 in Nifty on every Union Budget day?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "signal": "NIFTY 50", "when": {"type": "event", "name": "budget"}, "amount": 2000, "from": "2020-01-01"}, "by": "grok"}
+{"q": "does the golden cross work on SBIN if we check the next 6 months?", "card": {"kind": "event", "symbol": "SBIN", "when": {"type": "cross_above", "short": 50, "long": 200}, "hold": 126}, "by": "grok"}
+{"q": "What does Infosys do after Nifty falls 2%?", "card": {"kind": "event", "symbol": "INFY", "signal": "NIFTY 50", "when": {"type": "fall", "pct": 2}}, "by": "grok"}
+{"q": "Last 5 years, how did Reliance, TCS, HDFC Bank and ITC do against each other?", "card": {"kind": "compare", "symbols": ["RELIANCE", "TCS", "HDFCBANK", "ITC"], "from": "2021-12-24"}, "by": "grok"}
+{"q": "Since 2020, Union Budget day ke baad Nifty agle 1 saal mein usually kaisa perform karta hai", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "event", "name": "budget"}, "hold": 252, "from": "2020-01-01"}, "by": "grok"}
+{"q": "What if I invested 4000 in Asian Paints every time it hit a yearly low?", "card": {"kind": "invest", "symbol": "ASIANPAINT", "when": {"type": "new_low", "days": 252}, "amount": 4000}, "by": "grok"}
+{"q": "March month mein ITC ka performance historically kaisa rehta hai", "card": {"kind": "event", "symbol": "ITC", "when": {"type": "month", "month": "march"}}, "by": "grok"}
+{"q": "Last 3 years, if I put 10000 in Wipro every time its RSI went oversold, what would have happened vs putting the same total monthly?", "card": {"kind": "invest", "symbol": "WIPRO", "when": {"type": "rsi_below", "level": 30}, "amount": 10000, "from": "2023-12-24"}, "by": "grok"}
+{"q": "In 2023, which Automobile and Auto Components stocks had the lowest returns?", "card": {"kind": "rank", "measure": "return", "order": "lowest", "from": "2023-01-01", "to": "2023-12-31", "industry": "Automobile and Auto Components"}, "by": "grok"}
+{"q": "What if I invested in GOLDBEES every time GOLDBEES rose 2% in one day?", "card": {"kind": "invest", "symbol": "GOLDBEES", "when": {"type": "rise", "pct": 2}}, "by": "grok"}
+{"q": "What if I had put 5000 in Nifty every time it fell 2% in a day?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "signal": "NIFTY 50", "when": {"type": "fall", "pct": 2}, "amount": 5000}, "by": "grok"}

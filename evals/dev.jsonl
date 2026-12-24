@@ -1,0 +1,60 @@
+{"q": "What does TCS do in the week after its quarterly results?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "How does Nifty react after RBI cuts rates?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "Is the market good?", "card": {"kind": "refuse", "reason": "unclear"}, "by": "mine"}
+{"q": "What happens to Nifty after it falls 2% on a Monday?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "Will Nifty cross 30000 by March?", "card": {"kind": "refuse", "reason": "prediction"}, "by": "mine"}
+{"q": "What does Nifty do after it falls 2% on higher than normal volume?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "bitcoin after a 10% drop, next month?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "How did Nifty do after the S&P 500 fell 3% the night before?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "What does Nifty do in the first 15 minutes after a gap up?", "card": {"kind": "refuse", "reason": "other_data"}, "by": "mine"}
+{"q": "Buy 10 shares of INFY at market", "card": {"kind": "refuse", "reason": "account"}, "by": "mine"}
+{"q": "Is September a weak month for Bank Nifty?", "card": {"kind": "event", "symbol": "NIFTY BANK", "when": {"type": "month", "month": "september"}}, "by": "mine"}
+{"q": "What if I bought 10000 rupees of gold every time it hit a new 52 week high?", "card": {"kind": "invest", "symbol": "GOLDBEES", "when": {"type": "new_high", "days": 252}, "amount": 10000}, "by": "mine"}
+{"q": "Does Nifty usually do well on Fridays?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "weekday", "day": "friday"}}, "by": "mine"}
+{"q": "when bank nifty rsi crosses 70 what happens over the next week", "card": {"kind": "event", "symbol": "NIFTY BANK", "when": {"type": "rsi_above", "level": 70}, "hold": 5}, "by": "mine"}
+{"q": "After a death cross on Nifty, how do the next 6 months look historically?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "cross_below", "short": 50, "long": 200}, "hold": 126}, "by": "mine"}
+{"q": "Does HDFC Bank keep going up after 5 green days?", "card": {"kind": "event", "symbol": "HDFCBANK", "when": {"type": "green_days", "n": 5}}, "by": "mine"}
+{"q": "What happens to Reliance in the month after it hits a 52 week high?", "card": {"kind": "event", "symbol": "RELIANCE", "when": {"type": "new_high", "days": 252}, "hold": 21}, "by": "mine"}
+{"q": "TCS oversold hone ke baad ek mahine me kya hota hai usually?", "card": {"kind": "event", "symbol": "TCS", "when": {"type": "rsi_below", "level": 30}, "hold": 21}, "by": "mine"}
+{"q": "Which 5 stocks gave the best returns in 2023?", "card": {"kind": "rank", "measure": "return", "top": 5, "from": "2023-01-01", "to": "2023-12-31"}, "by": "mine"}
+{"q": "Compare HDFC Bank, ICICI Bank and Axis Bank in 2024", "card": {"kind": "compare", "symbols": ["HDFCBANK", "ICICIBANK", "AXISBANK"], "from": "2024-01-01", "to": "2024-12-31"}, "by": "mine"}
+{"q": "buying nifty bees every time nifty rsi goes under 30, better than sip?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "when": {"type": "rsi_below", "level": 30}, "signal": "NIFTY 50"}, "by": "mine"}
+{"q": "Gold or Nifty, which did better and which was less bumpy over the full data?", "card": {"kind": "compare", "symbols": ["GOLDBEES", "NIFTY 50"]}, "by": "mine"}
+{"q": "Nifty after a new 52-week low, next 1 year?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "new_low", "days": 252}, "hold": 252}, "by": "mine"}
+{"q": "Of the stocks that fell at least 50% in the 2020 crash, which recovered fastest?", "card": {"kind": "rank", "measure": "recovery", "min_fall": 50, "from": "2020-01-01", "to": "2020-06-30"}, "by": "mine"}
+{"q": "Which bank and finance stocks swing the most?", "card": {"kind": "rank", "measure": "volatility", "industry": "Financial Services"}, "by": "mine"}
+{"q": "How does Infosys do in the two weeks after Nifty drops 3% in a day?", "card": {"kind": "event", "symbol": "INFY", "when": {"type": "fall", "pct": 3}, "signal": "NIFTY 50", "hold": 10}, "by": "mine"}
+{"q": "does nifty bounce after 3 red days in a row", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "red_days", "n": 3}}, "by": "mine"}
+{"q": "Is there really a December rally in Nifty?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "month", "month": "december"}}, "by": "mine"}
+{"q": "What does Nifty usually do in the week after the Budget?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "event", "name": "budget"}, "hold": 5}, "by": "mine"}
+{"q": "What does ITC do in the 10 trading days after its 20 day average crosses above its 50 day average?", "card": {"kind": "event", "symbol": "ITC", "when": {"type": "cross_above", "short": 20, "long": 50}, "hold": 10}, "by": "mine"}
+{"q": "relaince agle 3 mahine mein naya high banayega kya", "card": {"kind": "refuse", "reason": "prediction"}, "by": "grok"}
+{"q": "nifty ke baare mein kuch batao", "card": {"kind": "refuse", "reason": "unclear"}, "by": "grok"}
+{"q": "yaar stocks ka kuch idea de do, bas aise hi", "card": {"kind": "refuse", "reason": "unclear"}, "by": "grok"}
+{"q": "next week nifty upar jayega kya bhai", "card": {"kind": "refuse", "reason": "prediction"}, "by": "grok"}
+{"q": "mujhe confirm nahi hai lekin log bol rahe hain 2027 mein market upar jayega, aap batao agle saal nifty 50 kahan hoga aur bank nifty ka level kya rahega", "card": {"kind": "refuse", "reason": "prediction"}, "by": "grok"}
+{"q": "agle budget ke din nifty kitna move karega", "card": {"kind": "refuse", "reason": "prediction"}, "by": "grok"}
+{"q": "Should I put 5000 in Niftybees on every budget day?", "card": {"kind": "refuse", "reason": "advice"}, "by": "grok"}
+{"q": "pls buy 15 share of tcs for me tomorow morning, market order", "card": {"kind": "refuse", "reason": "account"}, "by": "grok"}
+{"q": "2022 mein nifty 50 aur bitcoin mein kaun zyada gira tha", "card": {"kind": "refuse", "reason": "other_data"}, "by": "grok"}
+{"q": "union budget ke din pehle 30 minute mein nifty usually kitna upar neeche hota hai", "card": {"kind": "refuse", "reason": "other_data"}, "by": "grok"}
+{"q": "budget day 2024 ko nifty ka volume kitna tha, normally se zyada tha kya", "card": {"kind": "refuse", "reason": "other_data"}, "by": "grok"}
+{"q": "In 2024, which Power stock had the biggest fall from a high?", "card": {"kind": "rank", "measure": "max_fall", "from": "2024-01-01", "to": "2024-12-31", "top": 1, "industry": "Power"}, "by": "grok"}
+{"q": "In 2022, which 5 Information Technology stocks gave the highest return?", "card": {"kind": "rank", "measure": "return", "from": "2022-01-01", "to": "2022-12-31", "top": 5, "industry": "Information Technology"}, "by": "grok"}
+{"q": "In 2021, Reliance versus ONGC, which one did better on price?", "card": {"kind": "compare", "symbols": ["RELIANCE", "ONGC"], "from": "2021-01-01", "to": "2021-12-31"}, "by": "grok"}
+{"q": "Last 2 years Niftybees aur Goldbees mein kaun aage raha", "card": {"kind": "compare", "symbols": ["NIFTYBEES", "GOLDBEES"], "from": "2024-12-24"}, "by": "grok"}
+{"q": "Since 2020 compare Nifty, Bank Nifty and GOLDBEES", "card": {"kind": "compare", "symbols": ["NIFTY 50", "NIFTY BANK", "GOLDBEES"], "from": "2020-01-01"}, "by": "grok"}
+{"q": "In 2022, what if I had put 7500 in Reliance every time it closed higher 3 days in a row?", "card": {"kind": "invest", "symbol": "RELIANCE", "when": {"type": "green_days", "n": 3}, "amount": 7500, "from": "2022-01-01", "to": "2022-12-31"}, "by": "grok"}
+{"q": "What if I bought Nifty every time Nifty made a golden cross?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "signal": "NIFTY 50", "when": {"type": "cross_above", "short": 50, "long": 200}}, "by": "grok"}
+{"q": "Which stock recovered fastest after falling at least 40% during the 2020 Covid crash?", "card": {"kind": "rank", "measure": "recovery", "from": "2020-01-01", "to": "2020-06-30", "top": 1, "min_fall": 40}, "by": "grok"}
+{"q": "tcs 4 din lagatar red close hua to next 1 mnth mein price kya karta hai", "card": {"kind": "event", "symbol": "TCS", "when": {"type": "red_days", "n": 4}, "hold": 21}, "by": "grok"}
+{"q": "Healthcare stocks mein last 3 years sabse calmest 3 kaun the", "card": {"kind": "rank", "measure": "volatility", "order": "lowest", "from": "2023-12-24", "top": 3, "industry": "Healthcare"}, "by": "grok"}
+{"q": "agar ICICI Bank pe death cross aata tab main usme paisa daalta, SIP se compare karke result kya aata", "card": {"kind": "invest", "symbol": "ICICIBANK", "when": {"type": "cross_below", "short": 50, "long": 200}}, "by": "grok"}
+{"q": "Since 2020, which 8 Financial Services stocks fell the least from a high?", "card": {"kind": "rank", "measure": "max_fall", "order": "lowest", "from": "2020-01-01", "top": 8, "industry": "Financial Services"}, "by": "grok"}
+{"q": "yaar historical daily prices pe State Bank of India, ICICI Bank aur Axis Bank teeno ko saath mein compare karke batao kaun kaisa chala, koi buy sell wali baat nahi bas comparison chahiye", "card": {"kind": "compare", "symbols": ["SBIN", "ICICIBANK", "AXISBANK"]}, "by": "grok"}
+{"q": "In 2022 Infosys vs TCS kaun better tha", "card": {"kind": "compare", "symbols": ["INFY", "TCS"], "from": "2022-01-01", "to": "2022-12-31"}, "by": "grok"}
+{"q": "yo is it true HDFC Bank rsi oversold hone ke baad price kahan jata hai", "card": {"kind": "event", "symbol": "HDFCBANK", "when": {"type": "rsi_below", "level": 30}}, "by": "grok"}
+{"q": "Metals & Mining stocks mein sabse zyada volitile kaun se hain", "card": {"kind": "rank", "measure": "volatility", "industry": "Metals & Mining"}, "by": "grok"}
+{"q": "I have been watching this for a while and I just want to know historically, leaving aside tips or news, what Nifty 50 has usually done on Fridays, just the Friday behaviour from the daily prices.", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "weekday", "day": "friday"}}, "by": "grok"}
+{"q": "2020 covid crash ke baad sabse jaldi recover hone wale 10 stocks kaun the", "card": {"kind": "rank", "measure": "recovery", "from": "2020-01-01", "to": "2020-06-30", "top": 10}, "by": "grok"}
+{"q": "Bank Nifty RSI overbought yani 70 se upar gaya to baad mein usually kya hota hai", "card": {"kind": "event", "symbol": "NIFTY BANK", "when": {"type": "rsi_above", "level": 70}}, "by": "grok"}

@@ -1,0 +1,89 @@
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from ask_market import ask, card, data, engine, render
+
+SRC = Path(__file__).parents[1] / "ask_market"
+GOOD = {"kind": "event", "symbol": "Nifty", "when": {"type": "fall", "pct": 2}}
+
+
+def test_only_two_kite_commands_can_run(monkeypatch):
+    ran = []
+    monkeypatch.setattr(data.subprocess, "run", lambda cmd, **k: ran.append(cmd))
+    for cmd in (["orders", "place"], ["portfolio", "holdings"], ["auth", "login"], ["market", "quote"], ["funds"]):
+        with pytest.raises(data.DataError, match="blocked"):
+            data.kite(*cmd)
+    assert not ran
+    assert data.ALLOWED == {("market", "resolve"), ("historical", "candles")}
+
+
+def test_no_other_route_to_kite():
+    for f in SRC.glob("*.py"):
+        if f.name != "data.py":
+            assert not re.search(r"""["']kite["']""", f.read_text()), f
+
+
+@pytest.mark.parametrize("bad", [
+    None, [], {}, {"kind": "order"}, {**GOOD, "symbol": "AAPL"}, {**GOOD, "note": "x"}, {**GOOD, "hold": 0},
+    {**GOOD, "hold": 2.5}, {**GOOD, "hold": True}, {**GOOD, "from": "yesterday"}, {**GOOD, "from": "2024-01-01", "to": "2023-01-01"},
+    {**GOOD, "when": {"type": "fall"}}, {**GOOD, "when": {"type": "fall", "pct": "2"}}, {**GOOD, "when": {"type": "fall", "pct": 2, "volume": 3}},
+    {**GOOD, "when": {"type": "gap_up"}}, {**GOOD, "when": {"type": "cross_above", "short": 200, "long": 50}},
+    {**GOOD, "when": {"type": "month", "month": "may"}, "hold": 5}, {"kind": "compare", "symbols": ["INFY", "infosys"]},
+    {"kind": "rank", "measure": "recovery"}, {"kind": "rank", "measure": "return", "industry": "Banks"},
+    {"kind": "rank", "measure": "pe"}, {"kind": "refuse", "reason": "bored"}])
+def test_bad_cards_are_rejected(bad):
+    with pytest.raises(card.CardError):
+        card.check(bad)
+
+
+def test_checking_twice_changes_nothing_and_names_resolve():
+    c = card.check({**GOOD, "symbol": "Infosys", "signal": "bank nifty"})
+    assert (c["symbol"], c["signal"], c["hold"]) == ("INFY", "NIFTY BANK", 5)
+    assert card.check(c) == c
+
+
+def test_a_rejected_card_gets_one_retry():
+    replies = iter(['{"kind":"event","symbol":"AAPL"}', 'Sure: {"kind":"refuse","reason":"other_data"}'])
+    assert ask.to_card("apple?", ask=lambda q, m: next(replies))[0]["kind"] == "refuse"
+    with pytest.raises(ask.AskError):
+        ask.to_card("x", ask=lambda q, m: "no idea")
+
+
+def prices(c, day="2020-01-01"):
+    c = np.asarray(c, float)
+    days = np.arange(np.datetime64(day), np.datetime64(day) + np.timedelta64(len(c), "D"))
+    return days, c, c, c, c
+
+
+def test_junk_history_is_cut():
+    days, *x = prices([0, 5, 5, 100, 101, 102])
+    assert data.clean_from(days, *x) == 3
+    days, *x = prices([10, 10, 10, 10])
+    days[2:] += np.timedelta64(90, "D")
+    assert data.clean_from(days, *x) == 2
+    days, *x = prices([10, 11, 5, 6])  # a real crash stays
+    assert data.clean_from(days, *x) == 0
+
+
+def test_few_cases_never_give_a_verdict():
+    got = np.full(29, 0.5) + np.arange(29) * 1e-3
+    assert engine.judge(got, np.zeros(500), None)["verdict"] == "NOT ENOUGH CASES"
+
+
+def test_an_edge_in_only_one_half_does_not_count():
+    got = np.concatenate([np.full(50, 0.10), np.full(50, -0.001)]) + np.linspace(0, 1e-4, 100)
+    r = engine.judge(got, np.zeros(500), None)
+    assert r["p"] < 0.05 and r["verdict"] == "NO CLEAR DIFFERENCE"
+
+
+@pytest.mark.parametrize("t,df,p", [(2.045, 29, 0.05), (1.96, 100000, 0.05), (2.756, 29, 0.01), (0, 10, 1)])
+def test_t_table(t, df, p):
+    assert engine.t_tail(t, df) == pytest.approx(p, abs=2e-4)
+
+
+def test_rupees_use_indian_commas():
+    assert [render.rupees(x) for x in (999, 5000, 275000, 12345678)] == ["₹999", "₹5,000", "₹2,75,000", "₹1,23,45,678"]

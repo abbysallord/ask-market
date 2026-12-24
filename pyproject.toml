@@ -1,0 +1,19 @@
+[project]
+name = "ask-market"
+version = "0.1.0"
+description = "Ask the Indian stock market a question and get an answer you can check"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2"]
+
+[project.scripts]
+ask-market = "ask_market.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["tests", "."]

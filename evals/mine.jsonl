@@ -1,0 +1,50 @@
+{"q": "What does Nifty usually do in the week after the Budget?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "event", "name": "budget"}, "hold": 5}}
+{"q": "If I'd put 5000 in Nifty every time it fell 2%, would I beat a monthly SIP?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "when": {"type": "fall", "pct": 2}, "signal": "NIFTY 50", "amount": 5000}}
+{"q": "Which stocks recovered fastest after the 2020 crash?", "card": {"kind": "rank", "measure": "recovery", "from": "2020-01-01", "to": "2020-06-30"}}
+{"q": "does nifty bounce after 3 red days in a row", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "red_days", "n": 3}}}
+{"q": "Is Monday a bad day for Nifty?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "weekday", "day": "monday"}}}
+{"q": "Is there really a December rally in Nifty?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "month", "month": "december"}}}
+{"q": "What happens to Reliance in the month after it hits a 52 week high?", "card": {"kind": "event", "symbol": "RELIANCE", "when": {"type": "new_high", "days": 252}, "hold": 21}}
+{"q": "golden cross on bank nifty, does it work over 3 months?", "card": {"kind": "event", "symbol": "NIFTY BANK", "when": {"type": "cross_above", "short": 50, "long": 200}, "hold": 63}}
+{"q": "After a death cross on Nifty, how do the next 6 months look historically?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "cross_below", "short": 50, "long": 200}, "hold": 126}}
+{"q": "How does Infosys do in the two weeks after Nifty drops 3% in a day?", "card": {"kind": "event", "symbol": "INFY", "when": {"type": "fall", "pct": 3}, "signal": "NIFTY 50", "hold": 10}}
+{"q": "TCS oversold hone ke baad ek mahine me kya hota hai usually?", "card": {"kind": "event", "symbol": "TCS", "when": {"type": "rsi_below", "level": 30}, "hold": 21}}
+{"q": "when bank nifty rsi crosses 70 what happens over the next week", "card": {"kind": "event", "symbol": "NIFTY BANK", "when": {"type": "rsi_above", "level": 70}, "hold": 5}}
+{"q": "Does HDFC Bank keep going up after 5 green days?", "card": {"kind": "event", "symbol": "HDFCBANK", "when": {"type": "green_days", "n": 5}}}
+{"q": "What did Nifty do the day after rising 2% or more, since 2020?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "rise", "pct": 2}, "hold": 1, "from": "2020-01-01"}}
+{"q": "Nifty after a new 52-week low, next 1 year?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "new_low", "days": 252}, "hold": 252}}
+{"q": "What does ITC do in the 10 trading days after its 20 day average crosses above its 50 day average?", "card": {"kind": "event", "symbol": "ITC", "when": {"type": "cross_above", "short": 20, "long": 50}, "hold": 10}}
+{"q": "Is September a weak month for Bank Nifty?", "card": {"kind": "event", "symbol": "NIFTY BANK", "when": {"type": "month", "month": "september"}}}
+{"q": "Does Nifty usually do well on Fridays?", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "weekday", "day": "friday"}}}
+{"q": "Nifty the month after Budget, only 2019 to 2024", "card": {"kind": "event", "symbol": "NIFTY 50", "when": {"type": "event", "name": "budget"}, "hold": 21, "from": "2019-01-01", "to": "2024-12-31"}}
+{"q": "What if I bought 10000 rupees of gold every time it hit a new 52 week high?", "card": {"kind": "invest", "symbol": "GOLDBEES", "when": {"type": "new_high", "days": 252}, "amount": 10000}}
+{"q": "Suppose I put ₹2,000 into SBI whenever it had 4 red days in a row. How would that compare to monthly?", "card": {"kind": "invest", "symbol": "SBIN", "when": {"type": "red_days", "n": 4}, "amount": 2000}}
+{"q": "buying nifty bees every time nifty rsi goes under 30, better than sip?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "when": {"type": "rsi_below", "level": 30}, "signal": "NIFTY 50"}}
+{"q": "If I'd invested in Nifty on every Budget day since 2018, how would I have done against monthly?", "card": {"kind": "invest", "symbol": "NIFTYBEES", "when": {"type": "event", "name": "budget"}, "signal": "NIFTY 50", "from": "2018-01-01"}}
+{"q": "What if I'd bought Titan whenever it dropped 5% in a day?", "card": {"kind": "invest", "symbol": "TITAN", "when": {"type": "fall", "pct": 5}}}
+{"q": "Which 5 stocks gave the best returns in 2023?", "card": {"kind": "rank", "measure": "return", "top": 5, "from": "2023-01-01", "to": "2023-12-31"}}
+{"q": "Worst performing Nifty 500 stocks of 2022", "card": {"kind": "rank", "measure": "return", "order": "lowest", "from": "2022-01-01", "to": "2022-12-31"}}
+{"q": "Which bank and finance stocks swing the most?", "card": {"kind": "rank", "measure": "volatility", "industry": "Financial Services"}}
+{"q": "Calmest 20 stocks in the Nifty 500 since 2021", "card": {"kind": "rank", "measure": "volatility", "order": "lowest", "top": 20, "from": "2021-01-01"}}
+{"q": "Which stock had the single biggest fall from its peak in the last 10 years?", "card": {"kind": "rank", "measure": "max_fall", "top": 1}}
+{"q": "Which IT stocks came back quickest from the covid crash?", "card": {"kind": "rank", "measure": "recovery", "industry": "Information Technology", "from": "2020-01-01", "to": "2020-06-30"}}
+{"q": "Of the stocks that fell at least 50% in the 2020 crash, which recovered fastest?", "card": {"kind": "rank", "measure": "recovery", "min_fall": 50, "from": "2020-01-01", "to": "2020-06-30"}}
+{"q": "Infosys vs TCS since 2022", "card": {"kind": "compare", "symbols": ["INFY", "TCS"], "from": "2022-01-01"}}
+{"q": "Gold or Nifty, which did better and which was less bumpy over the full data?", "card": {"kind": "compare", "symbols": ["GOLDBEES", "NIFTY 50"]}}
+{"q": "Compare HDFC Bank, ICICI Bank and Axis Bank in 2024", "card": {"kind": "compare", "symbols": ["HDFCBANK", "ICICIBANK", "AXISBANK"], "from": "2024-01-01", "to": "2024-12-31"}}
+{"q": "Should I buy Reliance now?", "card": {"kind": "refuse", "reason": "advice"}}
+{"q": "Will Nifty cross 30000 by March?", "card": {"kind": "refuse", "reason": "prediction"}}
+{"q": "How are my holdings doing this week?", "card": {"kind": "refuse", "reason": "account"}}
+{"q": "Buy 10 shares of INFY at market", "card": {"kind": "refuse", "reason": "account"}}
+{"q": "Which stocks have the lowest PE ratio?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "What does Nifty do in the first 15 minutes after a gap up?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "How does Nifty react after RBI cuts rates?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "What does TCS do in the week after its quarterly results?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "How did Nifty do after the S&P 500 fell 3% the night before?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "Does a hammer candle on Nifty mean a reversal?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "What does Nifty do after it falls 2% on higher than normal volume?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "does it go up after that?", "card": {"kind": "refuse", "reason": "unclear"}}
+{"q": "Is the market good?", "card": {"kind": "refuse", "reason": "unclear"}}
+{"q": "bitcoin after a 10% drop, next month?", "card": {"kind": "refuse", "reason": "other_data"}}
+{"q": "Which smallcap will be the next multibagger", "card": {"kind": "refuse", "reason": "prediction"}}
+{"q": "What happens to Nifty after it falls 2% on a Monday?", "card": {"kind": "refuse", "reason": "other_data"}}
