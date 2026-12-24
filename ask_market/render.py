@@ -148,6 +148,9 @@ def strategy(c, r):
     good = [NAMES[x["name"]][0] for x in r["rows"] if x["beats"]]
     out += [""] + [paint(x, "1") for x in wrap(f"Beat just holding, and held up when checked: {', '.join(good) or 'none of them'}.")]
     for x in r["rows"]:
+        if x["beats"] and x["sharpe"] < r["hold"]["sharpe"]:
+            out += wrap(f"But {NAMES[x['name']][0]} was a rougher ride: for the risk taken, holding did better "
+                        f"(Sharpe {r['hold']['sharpe']:.2f} against {x['sharpe']:.2f}).")
         if x["both_halves"] and not x["beats"]:
             out += wrap(f"{NAMES[x['name']][0]} looks like a winner, but on the {r['old_stocks']} stocks listed the whole time it made "
                         f"{pct(x['old_yearly'], 1)} a year against {pct(r['old_hold'], 1)} for holding them. That points to hindsight.")
