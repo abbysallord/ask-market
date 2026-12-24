@@ -30,6 +30,8 @@ It knows six, with fixed textbook rules, and it checks a winner again on only th
 You need [Kite CLI](https://github.com/zerodha/kite-cli) logged in to your own Zerodha account, [Claude Code](https://claude.com/claude-code), and [uv](https://docs.astral.sh/uv/).
 
 ```
+git clone https://github.com/abbysallord/ask-market
+cd ask-market
 uv tool install .
 ask-market update     # downloads 10 years of daily prices, about 6 minutes the first time
 ask-market "does nifty bounce after 3 red days in a row?"
@@ -67,7 +69,7 @@ Run them yourself: `uv run pytest`, `uv run python evals/calibrate.py`, `uv run 
 ## Limits
 
 - Today's Nifty 500 leaves out companies that failed or dropped out, so stock results look better than they were.
-- Daily prices only. No news, company results, volume or dividends. Trading costs are left out.
+- Daily prices only. No news, company results, volume or dividends. Strategy tests include assumed trading costs; the other answers leave costs out.
 - Splits of a company into two can look like a crash. Big one-day falls are flagged, but prices alone can't settle it.
 - "After it happened" is measured from that day's close, which you couldn't always have bought at.
 - Union Budget days are the only events it knows.
