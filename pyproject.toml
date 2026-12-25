@@ -2,6 +2,8 @@
 name = "ask-market"
 version = "0.1.0"
 description = "Ask the Indian stock market a question and get an answer you can check"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["numpy>=2"]
 

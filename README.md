@@ -4,6 +4,8 @@ Ask a question about Indian stocks in plain words. Get an answer worked out from
 
 It uses [Kite CLI](https://github.com/zerodha/kite-cli) for prices and Claude to read the question. It is not made by or linked to Zerodha.
 
+[See it answer five real questions](https://abbysallord.github.io/ask-market/)
+
 ![Six strategies tested on ten years of prices: none of them beat just holding](docs/screenshot.png)
 
 It knows six well-known strategies, with fixed textbook rules, and it checks a winner again on only the older stocks to catch hindsight.
@@ -80,3 +82,7 @@ Run them yourself: `uv run pytest`, `uv run python evals/calibrate.py`, `uv run 
 - "After it happened" is measured from that day's close, which you couldn't always have bought at.
 - Union Budget days are the only events it knows.
 - Not investment advice.
+
+## License
+
+[MIT](LICENSE)

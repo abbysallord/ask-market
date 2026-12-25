@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask the market: test a stock market idea on ten years of prices</title>
+<meta name="description" content="Type a question about Indian stocks in plain words. It gets tested on ten years of real prices, and you see how far to trust the answer.">
+<meta name="theme-color" content="#9c1220">
+<link rel="canonical" href="https://abbysallord.github.io/ask-market/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abbysallord.github.io/ask-market/">
+<meta property="og:title" content="Ask the market">
+<meta property="og:description" content="Test a stock market idea on ten years of real prices, before you believe it.">
+<meta property="og:image" content="https://abbysallord.github.io/ask-market/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239c1220'/%3E%3Cpath d='M7 25V17M13 25V7M19 25V13M25 25V20' stroke='%23ffb92e' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{--red:#9c1220;--deep:#7d0c18;--gold:#ffb92e;--amber:#d47f00;--ink:#2b1a3d;--night:#22142f;--page:#fffefb;--wash:#f6f1f4;--soft:#695d75;--rule:#e4dbe3;--pad:clamp(1.15rem,4.5vw,4rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.125rem/1.55 "Anek Latin",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2,.q{font-family:"Rozha One",Georgia,serif;font-weight:400;text-wrap:balance}
+h2{margin:0;font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.04}
+p{margin:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.cover :focus-visible,.close :focus-visible,.night :focus-visible{outline-color:#fff}
+.btn{display:inline-block;padding:.8rem 1.4rem .68rem;border:2px solid var(--gold);border-radius:4px;background:var(--gold);color:var(--night);font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:#ffca5c;border-color:#ffca5c}
+.btn.line{background:transparent;color:#fff;border-color:#ffffff80}
+.btn.line:hover{background:#fff;color:var(--red);border-color:#fff}
+
+.cover{position:relative;background:var(--red);color:#fff;padding-bottom:clamp(9rem,17vw,14rem)}
+.stitch{display:block;width:100%;height:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.15rem}
+.mark{display:flex;align-items:center;gap:.6rem;font-size:1.2rem;font-weight:700;text-decoration:none}
+.mark svg{width:1.55rem;height:1.55rem}
+.top nav{display:flex;gap:1.6rem}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(17rem,1fr);gap:1.6rem clamp(2rem,5vw,5rem);align-items:end;padding-top:clamp(2.6rem,6vw,5.4rem)}
+h1{margin:0;font-size:clamp(3rem,7.6vw,6.7rem);line-height:.95;letter-spacing:-.012em}
+.lead{font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.48;max-width:31em}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+
+.sheet{position:relative;margin-top:calc(-1*clamp(6rem,13vw,10.5rem));background:var(--page);border:1px solid var(--rule);box-shadow:0 30px 60px -34px #22142f73;display:grid;grid-template-columns:minmax(15rem,19.5rem) minmax(0,1fr)}
+.asks{padding:1.5rem 0 1.5rem;border-right:4px double #c9606a}
+.asks p{padding:0 1.5rem .7rem;color:var(--soft);font-size:1rem}
+.asks button{display:block;width:100%;padding:.85rem 1.4rem .75rem;border:0;border-top:1px solid var(--rule);background:none;text-align:left;line-height:1.32;transition:background .15s}
+.asks button:last-child{border-bottom:1px solid var(--rule)}
+.asks button:hover{background:var(--wash)}
+.asks button[aria-pressed=true]{background:var(--ink);color:#fff}
+.reply{padding:clamp(1.4rem,3vw,2.5rem) clamp(1.15rem,3.4vw,3rem) 1.7rem;min-width:0;display:flex;flex-direction:column}
+.q{font-size:clamp(1.8rem,3.5vw,2.85rem);line-height:1.06;margin:0;color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem 2rem;margin-top:.7rem;min-height:5rem}
+.say{max-width:36em}
+.small{flex:none;padding:.5rem .95rem .4rem;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:600;transition:background .15s,color .15s}
+.small:hover,.small[aria-pressed=true]{background:var(--ink);color:#fff}
+[hidden]{display:none!important}
+#chart{display:block;width:100%;height:350px;margin:1rem 0 .9rem}
+svg text{font:400 14px "Anek Latin",system-ui,sans-serif;fill:var(--soft)}
+svg .k{fill:var(--ink);font-weight:600;font-size:15px}
+svg .hot{fill:#a85f00;font-weight:600;font-size:15px}
+svg .grid{stroke:var(--rule)}
+svg .axis{stroke:var(--ink);stroke-width:1.5}
+svg .grow{transform-box:fill-box;transform-origin:bottom;animation:up .55s cubic-bezier(.2,.75,.25,1) backwards}
+svg .wide{transform-box:fill-box;transform-origin:left;animation:wide .55s cubic-bezier(.2,.75,.25,1) backwards}
+svg .wide.l{transform-origin:right}
+svg .fade{transition:opacity .4s}
+.gone .y20{opacity:.12}
+@keyframes up{from{transform:scaleY(0)}}
+@keyframes wide{from{transform:scaleX(0)}}
+.tested{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--rule);color:var(--soft);font-size:1rem;line-height:1.45}
+.tested b{color:var(--ink);font-weight:600}
+.real{margin-top:1rem;color:var(--soft);font-size:1rem}
+
+section{padding-top:clamp(5rem,10vw,8.5rem)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:2.2rem clamp(2rem,6vw,6rem);align-items:start}
+.split .txt p{margin-top:1.1rem;max-width:34em}
+.switch{display:inline-flex;border:2px solid var(--ink);border-radius:4px;overflow:hidden;margin-bottom:1rem}
+.switch button{padding:.55rem 1.15rem .43rem;border:0;background:none;font-weight:600}
+.switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.switch button:focus-visible{outline-offset:-5px;outline-color:var(--gold)}
+#strat{display:block;width:100%;overflow:visible}
+#strat rect{transition:x .6s cubic-bezier(.3,.8,.3,1),width .6s cubic-bezier(.3,.8,.3,1),fill .3s}
+
+.night{margin-top:clamp(5rem,10vw,8.5rem);padding-block:clamp(4rem,8vw,7rem);background:var(--night);color:#fff}
+.steps{list-style:none;margin:clamp(2.2rem,4vw,3.6rem) 0 0;padding:0;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:clamp(1.8rem,3.5vw,3.4rem)}
+.steps li{display:flex;flex-direction:column}
+.steps h3{margin:0;font-size:1.3rem;font-weight:600;line-height:1.25}
+.steps h3 span{color:var(--gold);margin-right:.5rem}
+.steps p{margin-top:.45rem;color:#d3c8dc}
+.bit{order:-1;height:13.5rem;margin-bottom:1.4rem;display:flex;flex-direction:column;justify-content:center;padding:1.2rem 1.4rem;background:#33213f;border-top:3px solid var(--gold)}
+.bit .q{color:#fff;font-size:1.65rem;line-height:1.14}
+pre,.mono{font:400 .9rem/1.7 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;margin:0}
+.bit pre{overflow-x:auto;color:#e9deef}
+.bit pre i{font-style:normal;color:var(--gold)}
+.bit dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem;font-variant-numeric:tabular-nums}
+.bit dd{margin:0;text-align:right;font-weight:600}
+.bit .v{font-size:1.2rem;font-weight:700;color:var(--gold);margin:0 0 .7rem;line-height:1.2}
+
+.no{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.no li{padding:1.15rem 0 1.05rem;border-bottom:1px solid var(--rule)}
+.no .q{font-size:clamp(1.45rem,2.5vw,2rem);color:var(--ink)}
+.no li p:last-child{margin-top:.3rem;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.95rem 0 .8rem;border-bottom:1px solid var(--rule);text-align:left;font-weight:400;vertical-align:baseline}
+tr:first-child>*{border-top:2px solid var(--ink)}
+td{padding-left:1.5rem;text-align:right;font-weight:700;font-size:1.3rem;white-space:nowrap}
+
+.close{margin-top:clamp(5rem,10vw,8.5rem);background:var(--red);color:#fff}
+.close .split{padding-block:clamp(3.4rem,7vw,6rem)}
+.need{margin:1.4rem 0 0;padding:0;list-style:none}
+.need li{padding:.75rem 0 .62rem;border-top:1px solid #ffffff45}
+.term{background:var(--night);padding:1.5rem clamp(1.1rem,2.6vw,2rem) 1.4rem;box-shadow:0 26px 50px -28px #000}
+.term pre{overflow-x:auto;line-height:2.05;padding-bottom:.4rem}
+.term pre i{font-style:normal;color:#a897b5}
+.term button{margin-top:1rem}
+.limits{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 3rem}
+.limits li{padding:.9rem 0 .8rem;border-top:1px solid #ffffff45}
+.close h3{margin:0 0 1rem;font-size:1.3rem;font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;padding-block:2.6rem 2rem}
+
+@media (max-width:960px){
+.hero,.split,.steps{grid-template-columns:minmax(0,1fr)}
+.sheet{grid-template-columns:minmax(0,1fr)}
+.asks{border-right:0;border-bottom:4px double #c9606a;padding:1.1rem 0 1.1rem}
+.asks p{padding-inline:1.15rem}
+.asks div{display:flex;gap:.6rem;overflow-x:auto;padding:.3rem 1.15rem .5rem;scroll-snap-type:x proximity}
+.asks button,.asks button:last-child{flex:0 0 13.5rem;border:1px solid #bfb1c6;border-radius:4px;padding:.65rem .9rem .5rem;scroll-snap-align:center}
+.bit{height:auto;min-height:9rem}
+.steps li{max-width:36rem}
+}
+@media (max-width:600px){
+.top nav a:first-child{display:none}
+.row{flex-direction:column;min-height:9.5rem}
+.sheet{margin-inline:calc(-1*var(--pad) + .5rem)}
+#chart{height:310px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="wrap">
+<header class="top">
+<a class="mark" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V17M12.3 28V4M19.6 28V12M27 28V21" stroke="#ffb92e" stroke-width="4.4"/></svg>Ask the market</a>
+<nav><a href="#install">Install</a><a href="https://github.com/abbysallord/ask-market">GitHub</a></nav>
+</header>
+</div>
+<svg class="stitch" aria-hidden="true"><defs><pattern id="st" width="34" height="18" patternUnits="userSpaceOnUse"><path d="M3 4h20M14 14h20" stroke="#ffb92e" stroke-width="2.6" stroke-linecap="round"/></pattern></defs><rect width="100%" height="18" fill="url(#st)"/></svg>
+<div class="wrap hero">
+<h1>Test the tip before you trust it</h1>
+<div>
+<p class="lead">Ask about Indian stocks in plain words. Ask the market tests your idea on ten years of real prices, then tells you how far to believe the answer.</p>
+<div class="acts"><a class="btn" href="#install">Install it</a><a class="btn line" href="https://github.com/abbysallord/ask-market">See the code</a></div>
+</div>
+</div>
+</div>
+
+<main>
+<div class="wrap">
+<div class="sheet">
+<div class="asks"><p>Pick a question</p><div id="asks"></div></div>
+<div class="reply" id="reply">
+<div aria-live="polite"><h2 class="q" id="verdict"></h2>
+<div class="row"><p class="say" id="say"></p><button class="small" id="drop" aria-pressed="false" hidden>Leave out 2020</button></div></div>
+<svg id="chart" role="img"></svg>
+<p class="tested"><b>What it tested:</b> <span id="tested"></span></p>
+</div>
+</div>
+<p class="real">These are real answers from the tool, using prices up to 23 December 2026. Dividends are left out.</p>
+</div>
+
+<section class="wrap split">
+<div class="txt">
+<h2>Six famous strategies, no real winner</h2>
+<p>Each one ran on today's Nifty 500 stocks for ten years. Switch the costs on and off to see what trading fees do to them.</p>
+<p>RSI rotation seems to come out ahead. But today's Nifty 500 is a list of companies that already did well. On only the 321 stocks listed the whole time, it made 18.6% a year and holding made 24.0%. The tool runs that check by itself.</p>
+</div>
+<div>
+<div class="switch" id="costs"><button aria-pressed="false">Before costs</button><button aria-pressed="true">After costs</button></div>
+<svg id="strat" role="img"></svg>
+</div>
+</section>
+
+<section class="night">
+<div class="wrap">
+<h2>The AI never does the maths</h2>
+<ol class="steps">
+<li><h3><span>1</span>You ask</h3><p>In your own words. Hindi and Kannada worked when we tried them too.</p><div class="bit"><p class="q">Does HDFC Bank recover in a month after a 4% fall?</p></div></li>
+<li><h3><span>2</span>Claude writes a test card</h3><p>It sees your question and the rules for cards. It never sees a price.</p><div class="bit"><pre tabindex="0" aria-label="Test card">{
+  "kind": <i>"event"</i>,
+  "symbol": <i>"HDFCBANK"</i>,
+  "when": {"type": <i>"fall"</i>, "pct": <i>4</i>},
+  "hold": <i>21</i>
+}</pre></div></li>
+<li><h3><span>3</span>Ordinary code runs it</h3><p>On prices saved on your computer. The same card always gives the same answer.</p><div class="bit"><p class="v">Not enough cases</p><dl><dt>Average after it</dt><dd>-0.69%</dd><dt>In a usual month</dt><dd>+1.11%</dd><dt>Times it happened</dt><dd>13</dd></dl></div></li>
+</ol>
+</div>
+</section>
+
+<section class="wrap split">
+<div class="txt"><h2>It knows when to say no</h2><p>If your question can't be tested on past prices, it tells you why. It doesn't guess, and it doesn't swap in an easier question.</p></div>
+<ul class="no">
+<li><p class="q">Will Nifty go up tomorrow?</p><p>It asks what will happen. Past prices can't answer that.</p></li>
+<li><p class="q">Should I sell my gold?</p><p>It asks what you should do with your money. This tool doesn't give advice.</p></li>
+<li><p class="q">Buy 10 shares of TCS</p><p>It asks about your account or an order. This tool can only read prices.</p></li>
+</ul>
+</section>
+
+<section class="wrap split">
+<div class="txt"><h2>We tested the tester</h2><p>A second AI wrote its own version of the maths from the written rules, and the two had to agree. We also gave the tool fake markets with nothing to find.</p><p>Forty questions is a small test, and it misses about half of small patterns. <a href="https://github.com/abbysallord/ask-market#how-well-does-it-work">All results and their limits</a></p></div>
+<table>
+<tr><th scope="row">Hidden questions it understood correctly</th><td>39 of 40</td></tr>
+<tr><th scope="row">Untestable questions it refused</th><td>13 of 13</td></tr>
+<tr><th scope="row">Random cases where both versions of the maths agreed</th><td>582 of 582</td></tr>
+<tr><th scope="row">Fake markets where it “found” a pattern that wasn't there</th><td>3.0%</td></tr>
+</table>
+</section>
+</main>
+
+<div class="close" id="install">
+<svg class="stitch" style="padding-top:0" aria-hidden="true"><rect width="100%" height="18" fill="url(#st)"/></svg>
+<div class="wrap">
+<div class="split">
+<div>
+<h2>Ask your own</h2>
+<ul class="need">
+<li><a href="https://github.com/zerodha/kite-cli">Kite CLI</a>, logged in to your own Zerodha account</li>
+<li><a href="https://claude.com/claude-code">Claude Code</a>, which reads your question</li>
+<li><a href="https://docs.astral.sh/uv/">uv</a>, which installs it</li>
+</ul>
+</div>
+<div class="term"><pre id="cmd" tabindex="0" aria-label="Install commands">git clone https://github.com/abbysallord/ask-market
+cd ask-market
+uv tool install .
+ask-market update    <i># ten years of prices, about 6 minutes</i>
+ask-market "does nifty bounce after 3 red days?"</pre><button class="btn" id="copy">Copy commands</button></div>
+</div>
+<h3>Before you rely on it</h3>
+<ul class="limits">
+<li>It has no code to place orders or see your holdings.</li>
+<li>It knows daily prices, and nothing about news, company results or dividends.</li>
+<li>Companies that failed or left the Nifty 500 are missing, so stock results look better than they were.</li>
+</ul>
+<footer><span>Made by <a href="https://www.dshenoyh.in/">Dhanush Shenoy H</a>. Free and open source.</span><span>Not made by or linked to Zerodha. Not investment advice.</span></footer>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),svg=$('chart'),reply=$('reply');
+const buys=[["2018-02-05",164],["2018-10-05",177],["2018-10-08",169],["2018-10-12",170],["2019-07-09",134],["2019-09-04",150],["2020-02-03",133],["2020-02-25",130],["2020-03-02",138],["2020-03-09",149],["2020-03-11",160],["2020-03-13",218],["2020-03-17",183],["2020-03-18",188],["2020-03-19",207],["2020-03-20",191],["2020-03-24",238],["2020-03-31",223],["2020-04-03",223],["2020-04-07",223],["2020-04-22",185],["2020-05-05",203],["2020-05-15",198],["2020-05-19",206],["2020-06-12",180],["2020-09-01",115],["2020-09-22",153],["2020-09-25",149],["2020-10-16",131],["2020-12-22",98],["2021-02-23",83],["2021-03-01",79],["2021-04-13",66],["2021-11-29",55],["2021-12-21",57],["2022-01-25",57],["2022-02-15",57],["2022-02-25",57],["2022-03-08",64],["2022-05-05",49],["2022-05-13",62],["2022-05-20",64],["2022-06-14",68],["2022-06-17",70],["2024-01-18",22],["2024-06-05",14],["2024-08-06",7],["2024-10-04",3],["2025-04-08",13],["2026-03-16",11],["2026-03-20",9],["2026-03-24",12],["2026-03-30",12],["2026-04-01",12],["2026-07-09",5]];
+const luck=[1,0,0,0,0,2,3,3,8,11,19,15,24,38,44,41,76,80,91,109,117,132,134,128,110,129,110,111,101,81,58,56,53,34,30,18,15,8,3,2,2,1,1,1];
+const hdfc=[["Mar 2020",-13.8],["May 2020",10.7],["Feb 2021",-2.7],["Apr 2021",7],["Feb 2022",2.3],["Apr 2022",-5.8],["May 2023",-1.3],["Sep 2023",-2.6],["Jan 2024",-7.6],["Jun 2024",16.5],["Jul 2024",-2.8],["Mar 2026",-1.7],["Jul 2026",-7]];
+const sign=v=>(v>0?'+':'')+v+'%';
+const text=(x,y,s,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const line=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+
+function dip(W,H){
+  const L=52,R=6,T=22,B=30,t0=Date.UTC(2017,6,1),t1=Date.UTC(2027,0,1),x=t=>L+(t-t0)/(t1-t0)*(W-L-R),y=v=>T+(1-v/250)*(H-T-B),w=W<560?2.4:5;
+  let s='';
+  for(let v=0;v<=250;v+=50)s+=line(L,y(v),W-R,y(v),'grid')+text(L-9,y(v)+5,sign(v),'','end');
+  for(let k=2018;k<2027;k+=W<560?2:1)s+=text(x(Date.UTC(k,6,1)),H-7,k,'','middle');
+  buys.forEach(([d,g],i)=>{const h=d.startsWith('2020');s+=`<g class="fade${h?' y20':''}"><rect class="grow" style="animation-delay:${i*9}ms" x="${x(Date.parse(d))-w/2}" y="${y(g)}" width="${w}" height="${y(0)-y(g)}" fill="${h?'#d47f00':'#2b1a3d'}" stroke="#fffefb" stroke-width=".7"><title>Bought ${d}: grew ${g}%</title></rect></g>`});
+  return s+line(L,y(0),W-R,y(0),'axis')+text(x(Date.UTC(2021,0,25)),y(214),'24 of the 55 buys','hot')+text(x(Date.UTC(2021,0,25)),y(214)+19,'were in 2020','hot')+text(L,12,'How much each ₹5,000 has grown');
+}
+function red(W,H){
+  const L=6,R=6,T=46,B=30,lo=-.418,hi=.847,x=v=>L+(v-lo)/(hi-lo)*(W-L-R),y=n=>T+(1-n/140)*(H-T-B),bw=(W-L-R)/luck.length;
+  let s=text(L,12,W<560?'2,000 random sets of 128 picks':'2,000 sets of 128 random picks from the same years');
+  luck.forEach((n,i)=>s+=`<rect class="grow" style="animation-delay:${i*8}ms" x="${L+i*bw+.8}" y="${y(n)}" width="${bw-1.6}" height="${y(0)-y(n)}" fill="#2b1a3d"/>`);
+  s+=line(L,y(0),W-R,y(0),'axis');
+  for(const v of W<560?[-.2,0,.2,.4,.6]:[-.4,-.2,0,.2,.4,.6,.8])s+=text(x(v),H-7,sign(v),'','middle');
+  const m=x(-.053);
+  return s+`<line x1="${m}" x2="${m}" y1="${T-4}" y2="${y(0)}" stroke="#d47f00" stroke-width="4"/>`+text(m-9,T+12,W<560?'3 red days':'After 3 red days','hot','end');
+}
+function hbars(W,H,rows,max,unit){
+  const small=W<560,L=small?92:130,gap=(H-14)/rows.length,b=Math.min(34,gap*.62),k=(W-L-(small?76:86))/max;
+  return rows.map(([n,v,c,note],i)=>{const cy=14+gap*i+gap/2;return text(0,cy+5,n,'k')+`<rect class="wide" style="animation-delay:${i*60}ms" x="${L}" y="${cy-b/2}" width="${Math.max(2,v*k)}" height="${b}" fill="${c}"/>`+text(L+v*k+9,cy+5,v+unit+(note&&!small?note:''),'k')}).join('');
+}
+const back=(W,H)=>hbars(W,H,[['Yes Bank',6,'#d47f00',', then it fell again'],['Lupin',7,'#2b1a3d'],['Nestlé India',9,'#2b1a3d'],['Cipla',11,'#2b1a3d'],["Dr Reddy's",11,'#2b1a3d'],['Nifty 50',158,'#a99bb3']],158,' days');
+function diverge(W,H,rows,lo,hi,tag){
+  const small=W<560,L=small?70:110,R=small?48:62,x=v=>L+(v-lo)/(hi-lo)*(W-L-R),gap=(H-10)/rows.length,b=Math.min(tag?46:18,gap*.66);let s='';
+  rows.forEach(([n,v],i)=>{const cy=10+gap*i+gap/2,neg=v<0;s+=text(0,cy+5,n,'k')+`<rect class="wide${neg?' l':''}" style="animation-delay:${i*35}ms" x="${Math.min(x(0),x(v))}" y="${cy-b/2}" width="${Math.abs(x(v)-x(0))}" height="${b}" fill="${neg?'#9c1220':'#2b1a3d'}"/>`+text(neg?x(0)+9:x(v)+9,cy+5,(v>0?'+':'')+v.toFixed(tag?0:1)+'%','k')});
+  return s+line(x(0),4,x(0),H,'axis');
+}
+const Q=[
+ {q:'If I put ₹5,000 in Nifty every time it fell 2%, would I beat a monthly SIP?',v:'Ahead, but only because of 2020',s:'₹2,75,000 became ₹5,84,619. The same money put in monthly became ₹5,08,566, so the rule ended 15.0% ahead.',t:'Buy ₹5,000 of NIFTYBEES the day after Nifty 50 falls 2% or more in a day. Compare with the same total invested monthly. Costs are left out.',d:dip,a:'All 55 buys by date and how much each has grown. The tallest bars are the 24 buys made in 2020.'},
+ {q:'Does Nifty bounce after 3 red days?',v:'No clear difference',s:'It happened 128 times. Over the next five days Nifty moved -0.05% on average, against +0.26% over any five days. A gap that small could be luck.',t:'How Nifty 50 did in the 5 trading days after it closes lower 3 days in a row. Compare with any 5 trading days.',d:red,a:'Histogram of average moves for 2,000 random sets of days. The result after 3 red days, -0.05%, sits on the left side of the usual range.'},
+ {q:'Which stocks recovered fastest after the 2020 crash?',v:'Yes Bank, but it didn’t last',s:'It fell 66% and was back in 6 trading days. Three months later it was 20% or more below that high again. Lupin came next, in 7 days.',t:'The Nifty 500 stocks that took the fewest days to climb from their low back to the high before it, January to June 2020, only those that fell 20% or more.',d:back,a:'Trading days to recover: Yes Bank 6, Lupin 7, Nestlé India 9, Cipla 11, Dr Reddy’s 11, Nifty 50 158.'},
+ {q:'Compare Infosys, TCS and Wipro with Nifty since 2022',v:'All three fell while Nifty rose',s:'Wipro lost the most. TCS lost the least of the three, but at its worst it was down 56% from its high.',t:'Return of each from 1 January 2022 to 23 December 2026.',d:(W,H)=>diverge(W,H,[['Nifty 50',47],['TCS',-33],['Infosys',-39],['Wipro',-45]],-50,50,1),a:'Returns since 2022: Nifty 50 +47%, TCS -33%, Infosys -39%, Wipro -45%.'},
+ {q:'Does HDFC Bank recover in a month after a 4% fall?',v:'Not enough cases',s:'It happened only 13 times in ten years. The average was -0.7%, against +1.1% in a usual month. With so few cases that can easily be luck.',t:'How HDFC Bank did in the 21 trading days after it falls 4% or more in a day. Compare with any 21 trading days.',d:(W,H)=>diverge(W,H,hdfc,-18,18),a:'All 13 cases, from -13.8% to +16.5%.'}];
+let now=0;
+function draw(){const W=Math.max(270,svg.clientWidth),H=svg.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=Q[now].d(W,H)}
+function pick(i){
+  now=i;const c=Q[i];$('verdict').textContent=c.v;$('say').textContent=c.s;$('tested').textContent=c.t;svg.setAttribute('aria-label',c.a);
+  $('drop').hidden=i>0;$('drop').textContent='Leave out 2020';$('drop').setAttribute('aria-pressed',false);reply.classList.remove('gone');
+  [...$('asks').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw();
+}
+Q.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.q;b.onclick=()=>pick(i);$('asks').append(b)});
+$('drop').onclick=()=>{const out=reply.classList.toggle('gone');$('drop').setAttribute('aria-pressed',out);$('drop').textContent=out?'Put 2020 back':'Leave out 2020';$('verdict').textContent=out?'Without 2020, it’s behind':Q[0].v;$('say').textContent=out?'Take that one year away and 31 buys are left. The rule ends 8.2% behind putting the same money in monthly.':Q[0].s};
+
+const strat=[['RSI rotation',30.6,28.6],['Z-score',17.9,11.6],['Squeeze breakout',13.9,9.8],['Pairs trading',5.6,4.2],['Close to open',78.1,-5.1],['Gap continuation',-83.1,-85.9]],HOLD=24.9;
+let after=1;
+function costs(first){
+  const el=$('strat'),W=Math.max(270,el.clientWidth),small=W<560,rowH=small?62:58,T=34,H=T+rowH*6+6,L=small?0:150,x=v=>L+54+(v+86)/165*(W-L-112);
+  if(first){
+    el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.style.height=H+'px';
+    el.innerHTML=strat.map(([n],i)=>{const cy=T+rowH*i+rowH/2;return line(0,T+rowH*i,W,T+rowH*i,'grid')+text(0,small?cy-10:cy+5,n,'k')+`<rect y="${small?cy-1:cy-14}" height="${small?20:28}"/><text class="k" y="${small?cy+14:cy+5}"></text>`}).join('')+line(x(0),T,x(0),H,'axis')+`<line x1="${x(HOLD)}" x2="${x(HOLD)}" y1="${T-6}" y2="${H}" stroke="#d47f00" stroke-width="3"/>`+text(x(HOLD),T-14,'Just holding: +24.9% a year','hot','middle');
+  }
+  const r=el.querySelectorAll('rect'),t=el.querySelectorAll('rect+text');
+  strat.forEach((s,i)=>{const v=s[1+after],neg=v<0;r[i].setAttribute('fill',neg?'#9c1220':'#2b1a3d');for(const [k,z] of [['x',Math.min(x(0),x(v))],['width',Math.abs(x(v)-x(0))]]){r[i].setAttribute(k,z);r[i].style[k]=z+'px'}
+    const past=v>0&&x(v)>x(HOLD)-52&&x(v)<x(HOLD);t[i].textContent=sign(v);t[i].setAttribute('text-anchor',neg?'end':'start');t[i].setAttribute('x',neg?x(v)-9:past?x(HOLD)+9:x(v)+9)});
+  el.setAttribute('aria-label',`Yearly return ${after?'after':'before'} costs: `+strat.map(s=>`${s[0]} ${sign(s[1+after])}`).join(', ')+'. Just holding made +24.9%.');
+  [...$('costs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===after));
+}
+[...$('costs').children].forEach((b,i)=>b.onclick=()=>{after=i;costs()});
+pick(0);costs(1);
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw();costs(1)}});
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('cmd').textContent.replace(/ +#.*/,''));b.textContent='Copied'}catch{b.textContent='Select the text to copy it'}setTimeout(()=>b.textContent='Copy commands',2000)};
+</script>
+</body>
+</html>
