@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ask the market: test a stock market idea on ten years of prices</title>
 <meta name="description" content="Type a question about Indian stocks in plain words. It gets tested on ten years of real prices, and you see how far to trust the answer.">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#9c1220">
 <link rel="canonical" href="https://abbysallord.github.io/ask-market/">
 <meta property="og:type" content="website">
@@ -20,7 +21,7 @@
 <style>
 :root{--red:#9c1220;--deep:#7d0c18;--gold:#ffb92e;--amber:#d47f00;--ink:#2b1a3d;--night:#22142f;--page:#fffefb;--wash:#f6f1f4;--soft:#695d75;--rule:#e4dbe3;--pad:clamp(1.15rem,4.5vw,4rem)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;color-scheme:only light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:400 1.125rem/1.55 "Anek Latin",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:80rem;margin-inline:auto;padding-inline:var(--pad)}
 h1,h2,.q{font-family:"Rozha One",Georgia,serif;font-weight:400;text-wrap:balance}
@@ -77,6 +78,7 @@ svg .fade{transition:opacity .4s}
 @keyframes wide{from{transform:scaleX(0)}}
 .tested{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--rule);color:var(--soft);font-size:1rem;line-height:1.45}
 .tested b{color:var(--ink);font-weight:600}
+.asks .s,.asked{display:none}
 .real{margin-top:1rem;color:var(--soft);font-size:1rem}
 
 section{padding-top:clamp(5rem,10vw,8.5rem)}
@@ -126,21 +128,46 @@ td{padding-left:1.5rem;text-align:right;font-weight:700;font-size:1.3rem;white-s
 .close h3{margin:0 0 1rem;font-size:1.3rem;font-weight:600}
 footer{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;padding-block:2.6rem 2rem}
 
-@media (max-width:960px){
-.hero,.split,.steps{grid-template-columns:minmax(0,1fr)}
-.sheet{grid-template-columns:minmax(0,1fr)}
-.asks{border-right:0;border-bottom:4px double #c9606a;padding:1.1rem 0 1.1rem}
-.asks p{padding-inline:1.15rem}
-.asks div{display:flex;gap:.6rem;overflow-x:auto;padding:.3rem 1.15rem .5rem;scroll-snap-type:x proximity}
-.asks button,.asks button:last-child{flex:0 0 13.5rem;border:1px solid #bfb1c6;border-radius:4px;padding:.65rem .9rem .5rem;scroll-snap-align:center}
-.bit{height:auto;min-height:9rem}
-.steps li{max-width:36rem}
+@media (max-width:1000px){
+.hero,.split,.steps,.sheet{grid-template-columns:minmax(0,1fr)}
+.asks{border-right:0;border-bottom:4px double #c9606a;padding:1.2rem clamp(1.15rem,3.4vw,3rem) 1.3rem}
+.asks p{padding:0 0 .6rem}
+.asks div{display:flex;flex-wrap:wrap;gap:.5rem}
+.asks button,.asks button:last-child{width:auto;flex:0 1 auto;border:1.5px solid #bfb1c6;border-radius:4px;padding:.6rem .85rem .46rem;font-weight:600;line-height:1.2}
+.asks button[aria-pressed=true]{border-color:var(--ink)}
+.asks .f{display:none}
+.asks .s{display:inline}
+.asked{display:block;margin-bottom:.7rem;font-weight:600}
+.bit{height:auto;min-height:0;padding-block:1.4rem;margin-bottom:1.1rem}
+.steps{gap:3rem}
+.steps li,.split .txt{max-width:38rem}
 }
 @media (max-width:600px){
-.top nav a:first-child{display:none}
-.row{flex-direction:column;min-height:9.5rem}
-.sheet{margin-inline:calc(-1*var(--pad) + .5rem)}
-#chart{height:310px}
+body{font-size:1.0625rem}
+.top{padding-block:.9rem}
+.top nav{gap:1.1rem}
+.cover{padding-bottom:7.5rem}
+.sheet{margin-top:-5rem;margin-inline:calc(.6rem - var(--pad))}
+.hero{padding-top:2.2rem;gap:1.2rem}
+h1{font-size:clamp(2.7rem,14.2vw,4.4rem)}
+h2{font-size:clamp(1.9rem,9vw,2.6rem)}
+.q{font-size:clamp(1.65rem,7.6vw,2.1rem)}
+.row{display:block;min-height:0}
+.small{margin-top:1rem}
+#chart{height:300px}
+section{padding-top:4.2rem}
+.night,.close{margin-top:4.2rem}
+.night{padding-block:3.6rem}
+.switch{display:flex}
+.switch button{flex:1;padding-inline:.5rem}
+.bit pre{font-size:clamp(.72rem,3.35vw,.9rem);white-space:pre-wrap;overflow-wrap:anywhere}
+.term pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.5}
+.term pre i{display:none}
+.cmd{padding-bottom:.75rem}
+.term .btn{width:100%}
+td{padding-left:1rem;font-size:1.15rem}
+footer{display:block}
+footer span{display:block;margin-bottom:.4rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -168,7 +195,7 @@ footer{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;
 <div class="sheet">
 <div class="asks"><p>Pick a question</p><div id="asks"></div></div>
 <div class="reply" id="reply">
-<div aria-live="polite"><h2 class="q" id="verdict"></h2>
+<div aria-live="polite"><p class="asked" id="asked"></p><h2 class="q" id="verdict"></h2>
 <div class="row"><p class="say" id="say"></p><button class="small" id="drop" aria-pressed="false" hidden>Leave out 2020</button></div></div>
 <svg id="chart" role="img"></svg>
 <p class="tested"><b>What it tested:</b> <span id="tested"></span></p>
@@ -237,11 +264,7 @@ footer{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between;
 <li><a href="https://docs.astral.sh/uv/">uv</a>, which installs it</li>
 </ul>
 </div>
-<div class="term"><pre id="cmd" tabindex="0" aria-label="Install commands">git clone https://github.com/abbysallord/ask-market
-cd ask-market
-uv tool install .
-ask-market update    <i># ten years of prices, about 6 minutes</i>
-ask-market "does nifty bounce after 3 red days?"</pre><button class="btn" id="copy">Copy commands</button></div>
+<div class="term"><pre id="cmd" tabindex="0" aria-label="Install commands"><div class="cmd">git clone https://github.com/abbysallord/ask-market</div><div class="cmd">cd ask-market</div><div class="cmd">uv tool install .</div><div class="cmd">ask-market update<i>    # ten years of prices, about 6 minutes</i></div><div class="cmd">ask-market "does nifty bounce after 3 red days?"</div></pre><button class="btn" id="copy">Copy commands</button></div>
 </div>
 <h3>Before you rely on it</h3>
 <ul class="limits">
@@ -290,19 +313,19 @@ function diverge(W,H,rows,lo,hi,tag){
   return s+line(x(0),4,x(0),H,'axis');
 }
 const Q=[
- {q:'If I put ₹5,000 in Nifty every time it fell 2%, would I beat a monthly SIP?',v:'Ahead, but only because of 2020',s:'₹2,75,000 became ₹5,84,619. The same money put in monthly became ₹5,08,566, so the rule ended 15.0% ahead.',t:'Buy ₹5,000 of NIFTYBEES the day after Nifty 50 falls 2% or more in a day. Compare with the same total invested monthly. Costs are left out.',d:dip,a:'All 55 buys by date and how much each has grown. The tallest bars are the 24 buys made in 2020.'},
- {q:'Does Nifty bounce after 3 red days?',v:'No clear difference',s:'It happened 128 times. Over the next five days Nifty moved -0.05% on average, against +0.26% over any five days. A gap that small could be luck.',t:'How Nifty 50 did in the 5 trading days after it closes lower 3 days in a row. Compare with any 5 trading days.',d:red,a:'Histogram of average moves for 2,000 random sets of days. The result after 3 red days, -0.05%, sits on the left side of the usual range.'},
- {q:'Which stocks recovered fastest after the 2020 crash?',v:'Yes Bank, but it didn’t last',s:'It fell 66% and was back in 6 trading days. Three months later it was 20% or more below that high again. Lupin came next, in 7 days.',t:'The Nifty 500 stocks that took the fewest days to climb from their low back to the high before it, January to June 2020, only those that fell 20% or more.',d:back,a:'Trading days to recover: Yes Bank 6, Lupin 7, Nestlé India 9, Cipla 11, Dr Reddy’s 11, Nifty 50 158.'},
- {q:'Compare Infosys, TCS and Wipro with Nifty since 2022',v:'All three fell while Nifty rose',s:'Wipro lost the most. TCS lost the least of the three, but at its worst it was down 56% from its high.',t:'Return of each from 1 January 2022 to 23 December 2026.',d:(W,H)=>diverge(W,H,[['Nifty 50',47],['TCS',-33],['Infosys',-39],['Wipro',-45]],-50,50,1),a:'Returns since 2022: Nifty 50 +47%, TCS -33%, Infosys -39%, Wipro -45%.'},
- {q:'Does HDFC Bank recover in a month after a 4% fall?',v:'Not enough cases',s:'It happened only 13 times in ten years. The average was -0.7%, against +1.1% in a usual month. With so few cases that can easily be luck.',t:'How HDFC Bank did in the 21 trading days after it falls 4% or more in a day. Compare with any 21 trading days.',d:(W,H)=>diverge(W,H,hdfc,-18,18),a:'All 13 cases, from -13.8% to +16.5%.'}];
+ {k:'2% dips',q:'If I put ₹5,000 in Nifty every time it fell 2%, would I beat a monthly SIP?',v:'Ahead, but only because of 2020',s:'₹2,75,000 became ₹5,84,619. The same money put in monthly became ₹5,08,566, so the rule ended 15.0% ahead.',t:'Buy ₹5,000 of NIFTYBEES the day after Nifty 50 falls 2% or more in a day. Compare with the same total invested monthly. Costs are left out.',d:dip,a:'All 55 buys by date and how much each has grown. The tallest bars are the 24 buys made in 2020.'},
+ {k:'3 red days',q:'Does Nifty bounce after 3 red days?',v:'No clear difference',s:'It happened 128 times. Over the next five days Nifty moved -0.05% on average, against +0.26% over any five days. A gap that small could be luck.',t:'How Nifty 50 did in the 5 trading days after it closes lower 3 days in a row. Compare with any 5 trading days.',d:red,a:'Histogram of average moves for 2,000 random sets of days. The result after 3 red days, -0.05%, sits on the left side of the usual range.'},
+ {k:'2020 crash',q:'Which stocks recovered fastest after the 2020 crash?',v:'Yes Bank, but it didn’t last',s:'It fell 66% and was back in 6 trading days. Three months later it was 20% or more below that high again. Lupin came next, in 7 days.',t:'The Nifty 500 stocks that took the fewest days to climb from their low back to the high before it, January to June 2020, only those that fell 20% or more.',d:back,a:'Trading days to recover: Yes Bank 6, Lupin 7, Nestlé India 9, Cipla 11, Dr Reddy’s 11, Nifty 50 158.'},
+ {k:'IT stocks',q:'Compare Infosys, TCS and Wipro with Nifty since 2022',v:'All three fell while Nifty rose',s:'Wipro lost the most. TCS lost the least of the three, but at its worst it was down 56% from its high.',t:'Return of each from 1 January 2022 to 23 December 2026.',d:(W,H)=>diverge(W,H,[['Nifty 50',47],['TCS',-33],['Infosys',-39],['Wipro',-45]],-50,50,1),a:'Returns since 2022: Nifty 50 +47%, TCS -33%, Infosys -39%, Wipro -45%.'},
+ {k:'HDFC Bank',q:'Does HDFC Bank recover in a month after a 4% fall?',v:'Not enough cases',s:'It happened only 13 times in ten years. The average was -0.7%, against +1.1% in a usual month. With so few cases that can easily be luck.',t:'How HDFC Bank did in the 21 trading days after it falls 4% or more in a day. Compare with any 21 trading days.',d:(W,H)=>diverge(W,H,hdfc,-18,18),a:'All 13 cases, from -13.8% to +16.5%.'}];
 let now=0;
 function draw(){const W=Math.max(270,svg.clientWidth),H=svg.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=Q[now].d(W,H)}
 function pick(i){
-  now=i;const c=Q[i];$('verdict').textContent=c.v;$('say').textContent=c.s;$('tested').textContent=c.t;svg.setAttribute('aria-label',c.a);
+  now=i;const c=Q[i];$('asked').textContent=c.q;$('verdict').textContent=c.v;$('say').textContent=c.s;$('tested').textContent=c.t;svg.setAttribute('aria-label',c.a);
   $('drop').hidden=i>0;$('drop').textContent='Leave out 2020';$('drop').setAttribute('aria-pressed',false);reply.classList.remove('gone');
   [...$('asks').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));draw();
 }
-Q.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.q;b.onclick=()=>pick(i);$('asks').append(b)});
+Q.forEach((c,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="f">${c.q}</span><span class="s">${c.k}</span>`;b.setAttribute('aria-label',c.q);b.onclick=()=>pick(i);$('asks').append(b)});
 $('drop').onclick=()=>{const out=reply.classList.toggle('gone');$('drop').setAttribute('aria-pressed',out);$('drop').textContent=out?'Put 2020 back':'Leave out 2020';$('verdict').textContent=out?'Without 2020, it’s behind':Q[0].v;$('say').textContent=out?'Take that one year away and 31 buys are left. The rule ends 8.2% behind putting the same money in monthly.':Q[0].s};
 
 const strat=[['RSI rotation',30.6,28.6],['Z-score',17.9,11.6],['Squeeze breakout',13.9,9.8],['Pairs trading',5.6,4.2],['Close to open',78.1,-5.1],['Gap continuation',-83.1,-85.9]],HOLD=24.9;
@@ -322,7 +345,7 @@ function costs(first){
 [...$('costs').children].forEach((b,i)=>b.onclick=()=>{after=i;costs()});
 pick(0);costs(1);
 let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw();costs(1)}});
-$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText($('cmd').textContent.replace(/ +#.*/,''));b.textContent='Copied'}catch{b.textContent='Select the text to copy it'}setTimeout(()=>b.textContent='Copy commands',2000)};
+$('copy').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText([...document.querySelectorAll('.cmd')].map(c=>c.firstChild.textContent).join('\n'));b.textContent='Copied'}catch{b.textContent='Select the text to copy it'}setTimeout(()=>b.textContent='Copy commands',2000)};
 </script>
 </body>
 </html>
