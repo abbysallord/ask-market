@@ -64,7 +64,8 @@ def histogram(rand, got, height=6, width=60):
 def event(c, r):
     if "average" not in r:
         return [f"  It happened {r['cases']} times in this period."], []
-    out = [f"  {'':<16}{'After it':>10}{'Usually':>12}",
+    when = c["when"].get("month") or c["when"].get("day")
+    out = [f"  {'':<16}{(when or 'after it').capitalize():>10}{'Usually':>12}",
            f"  {'Average move':<16}{pct(r['average']):>10}{pct(r['usual']):>12}",
            f"  {'Went up':<16}{r['up'] * 100:>9.0f}%{r['usual_up'] * 100:>11.0f}%", "",
            f"  {r['cases']} cases. Best {pct(r['best'], 1)}, worst {pct(r['worst'], 1)}.", ""]
@@ -112,7 +113,7 @@ def rank(c, r):
     out = []
     for i, x in enumerate(r["rows"], 1):
         extra = f"  fell {abs(x['fall']) * 100:.0f}%{'' if x['kept'] else ' *'}" if c["measure"] == "recovery" else ""
-        out.append(f"  {i:>2} {x['symbol']:<12}{show(x['score']):>10}  {bar(abs(x['score']), top, 26 if extra else 34)}{extra}")
+        out.append(f"  {i:>2} {x['symbol']:<12}{show(x['score']):>10}  {bar(abs(x['score']), top, 26 if extra else 34, '31' if x['score'] < 0 else '34')}{extra}")
     idx = r["index"]
     if idx:
         v = idx.get("days") if c["measure"] == "recovery" else abs(idx["max_fall"]) if c["measure"] == "max_fall" else idx[c["measure"]]
@@ -191,7 +192,7 @@ def screen(question, words, assumed, c, r, asked=0):
     out += body + [""]
     for sym, d, x in r.get("suspects", [])[:4]:
         notes.append(f"Check {sym}: it shows a {abs(x) * 100:.0f}% fall on {nice(d)}. That can be a real crash or a company split, and prices alone can't tell.")
-    if asked >= 5:
+    if asked >= 5 and c["kind"] == "event":
         notes.append(f"You've now tested {asked} patterns. Test 20 and about one will look real by luck.")
     for n in notes:
         out += [paint(x, "2") for x in wrap(n, "  · ", "    ")]

@@ -1,4 +1,4 @@
-"""Seven well-known strategies with fixed textbook rules. See docs/MATHS.md for the exact wording."""
+"""Six well-known strategies with fixed textbook rules. See docs/MATHS.md for the exact wording."""
 import math
 
 import numpy as np

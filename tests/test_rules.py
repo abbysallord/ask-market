@@ -210,3 +210,23 @@ def test_a_damaged_price_file_is_a_plain_error(monkeypatch, tmp_path):
     monkeypatch.setattr("sys.argv", ["ask-market", "--card", json.dumps(GOOD)])
     with pytest.raises(SystemExit, match="can't use the price file"):
         cli.main()
+
+
+def test_losses_are_red_and_luck_warning_only_where_it_applies():
+    rows = [{"symbol": s, "score": x} for s, x in (("UP", 0.1), ("DOWN", -0.2))]
+    r = {"rows": rows, "index": None, "skipped": {}, "verdict": "RANKED"}
+    c = {"kind": "rank", "measure": "return"}
+    up, down = render.rank(c, r)[0]
+    assert "\033[34m" in up and "\033[31m" in down
+    assert "tested 9 patterns" not in render.screen("q", "w", [], c, r, 9)
+    e = {"cases": 0, "verdict": "NOT ENOUGH CASES"}
+    assert "tested 9 patterns" in render.screen("q", "w", [], card.check(GOOD), e, 9)
+
+
+@pytest.mark.parametrize("when,head", [({"type": "month", "month": "september"}, "September"), ({"type": "weekday", "day": "wednesday"}, "Wednesday"),
+                                       ({"type": "fall", "pct": 2}, "After it")])
+def test_the_column_says_what_was_measured(when, head):
+    r = {"cases": 1, "average": 0.0, "usual": 0.0, "up": 0.0, "usual_up": 0.0, "best": 0.0, "worst": 0.0, "each": [("2020-01-01", 0.0)],
+         "rand": None, "verdict": "NOT ENOUGH CASES"}
+    first, second = render.event(card.check({"kind": "event", "symbol": "Nifty", "when": when}), r)[0][:2]
+    assert head in first and len(first) == len(second)

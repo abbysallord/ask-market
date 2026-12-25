@@ -12,7 +12,7 @@ DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday"]
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
           "november", "december"]
 REASONS = {
-    "other_data": "It needs data this tool doesn't have. It only knows daily prices.",
+    "other_data": "It needs data or a rule this tool doesn't have. It only knows daily prices and a fixed set of tests.",
     "prediction": "It asks what will happen. Past prices can't answer that.",
     "advice": "It asks what you should do with your money. This tool doesn't give advice.",
     "account": "It asks about your account or an order. This tool can only read prices.",
