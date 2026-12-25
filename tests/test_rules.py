@@ -276,3 +276,42 @@ def test_a_closed_pipe_is_quiet(tmp_path):
 def test_no_prices_is_said_before_asking_the_ai(tmp_path):
     p = run_cli(tmp_path, "does nifty bounce?", PATH="")
     assert b"no prices saved yet. Run: ask-market update" in p.communicate()[1] and p.returncode == 1
+
+
+def steady(step):
+    c = step ** np.arange(60.0)
+    return data.Prices("X", np.datetime64("2024-01-01") + np.arange(60), c, c, c, c)
+
+
+def test_a_single_week_can_be_ranked_and_compared(monkeypatch):
+    book = {"TCS": steady(0.99), "INFY": steady(1.01), data.INDEX: steady(1.0)}
+    monkeypatch.setattr(data, "load", book.__getitem__)
+    monkeypatch.setattr(data, "members", lambda: {s: {"name": s, "industry": "IT"} for s in ("TCS", "INFY")})
+    week = {"from": "2024-02-05", "to": "2024-02-09"}
+    r = engine.run({"kind": "rank", "measure": "return", "order": "lowest", "top": 10, "industry": None, **week})
+    assert [x["symbol"] for x in r["rows"]] == ["TCS", "INFY"]
+    assert r["rows"][0]["score"] == pytest.approx(0.99 ** 5 - 1)
+    c = {"kind": "compare", "symbols": ["INFY", "TCS"], **week}
+    r = engine.run(c)
+    assert r["rows"][0]["volatility"] is None and "too short" in render.screen("q", "w", [], c, r)
+    with pytest.raises(data.DataError, match="at least 20"):
+        engine.run({"kind": "rank", "measure": "volatility", "order": "lowest", "top": 10, "industry": None, **week})
+
+
+@pytest.mark.parametrize("start,said", [("2010-01-01", True), ("2023-12-30", False), (None, False)])
+def test_says_when_the_prices_start_later_than_asked(start, said):
+    row = {"symbol": "TCS", "return": 0.1, "volatility": 0.2, "max_fall": -0.1}
+    r = {"rows": [row], "first": "2024-01-01", "last": "2024-06-01", "verdict": "COMPARED"}
+    assert ("only start on 1 Jan 2024" in render.screen("q", "w", [], {"kind": "compare", "from": start, "to": None}, r)) is said
+
+
+def test_a_stock_with_too_few_days_is_left_out_of_a_swings_ranking(monkeypatch):
+    full = steady(1.01)
+    keep = np.r_[0:10, 25:44]
+    gappy = data.Prices("INFY", full.days[keep], *[full.c[keep]] * 4)
+    book = {"TCS": full, "INFY": gappy, data.INDEX: full}
+    monkeypatch.setattr(data, "load", book.__getitem__)
+    monkeypatch.setattr(data, "members", lambda: {s: {"name": s, "industry": "IT"} for s in ("TCS", "INFY")})
+    r = engine.run({"kind": "rank", "measure": "volatility", "order": "highest", "top": 10, "industry": None,
+                    "from": "2024-01-20", "to": "2024-02-13"})
+    assert [x["symbol"] for x in r["rows"]] == ["TCS"] and r["skipped"] == {"no full history": 1}

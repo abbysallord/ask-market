@@ -107,9 +107,10 @@ def invest(c, r):
 def rank(c, r):
     if not r["rows"]:
         return ["  No stock matched."], []
-    show = {"recovery": lambda x: f"{x:.0f} days", "max_fall": lambda x: f"-{x * 100:.0f}%", "return": lambda x: f"{x * 100:+,.0f}%",
-            "volatility": lambda x: f"{x * 100:.0f}%/yr"}[c["measure"]]
     top = max(abs(x["score"]) for x in r["rows"]) or 1
+    d = 1 if top < 0.5 else 0
+    show = {"recovery": lambda x: f"{x:.0f} days", "max_fall": lambda x: f"-{x * 100:.{d}f}%", "return": lambda x: f"{x * 100:+,.{d}f}%",
+            "volatility": lambda x: f"{x * 100:.0f}%/yr"}[c["measure"]]
     out = []
     for i, x in enumerate(r["rows"], 1):
         extra = f"  fell {abs(x['fall']) * 100:.0f}%{'' if x['kept'] else ' *'}" if c["measure"] == "recovery" else ""
@@ -131,9 +132,14 @@ def rank(c, r):
     return out, notes
 
 
+def swings(x):
+    return f"{'too short':>12}" if x is None else f"{x * 100:>9.0f}%/yr"
+
+
 def compare(c, r):
     out = [f"  {'':<14}{'Return':>10}{'Swings':>12}{'Biggest fall':>16}"]
-    out += [f"  {x['symbol']:<14}{x['return'] * 100:>+9.0f}%{x['volatility'] * 100:>9.0f}%/yr{x['max_fall'] * 100:>15.0f}%" for x in r["rows"]]
+    d = 1 if any(x["volatility"] is None for x in r["rows"]) else 0
+    out += [f"  {x['symbol']:<14}{x['return'] * 100:>+9.{d}f}%{swings(x['volatility'])}{x['max_fall'] * 100:>15.{d}f}%" for x in r["rows"]]
     return out, ["Dividends are left out."]
 
 
@@ -184,6 +190,8 @@ def screen(question, words, assumed, c, r, asked=0):
     for a in assumed:
         out += [paint(x, "2") for x in wrap("I assumed: " + a)]
     body, notes = {"event": event, "invest": invest, "rank": rank, "compare": compare, "strategy": strategy}[c["kind"]](c, r)
+    if c.get("from") and r.get("first") and (date.fromisoformat(r["first"]) - date.fromisoformat(c["from"])).days > 10:
+        out += [paint(x, NOTE) for x in wrap(f"The saved prices only start on {nice(r['first'])}, so earlier dates are not in this answer.")]
     v = r["verdict"]
     out += [""]
     if v not in ("RANKED", "COMPARED", "TESTED"):

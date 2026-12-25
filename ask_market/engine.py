@@ -7,6 +7,7 @@ from . import data
 from .card import DAYS, EVENTS, MONTHS
 
 MIN_CASES = 30
+MIN_SWING_DAYS = 20
 DRAWS = 2000
 
 
@@ -239,10 +240,13 @@ def recovery(p, card):
 def stats(p, card, before=True):
     """Counts from the close before the first day, so the first day's move is included."""
     idx = np.flatnonzero(within(card, p))
-    if len(idx) < 20:
+    if not len(idx):
         return None
     c = p.c[max(idx[0] - before, 0):idx[-1] + 1]
-    return {"return": float(c[-1] / c[0] - 1), "volatility": float(np.diff(np.log(c)).std(ddof=1) * math.sqrt(252)),
+    if len(c) < 2:
+        return None
+    swings = float(np.diff(np.log(c)).std(ddof=1) * math.sqrt(252)) if len(idx) >= MIN_SWING_DAYS else None
+    return {"return": float(c[-1] / c[0] - 1), "volatility": swings,
             "max_fall": max_fall(c), "first": str(p.days[idx[0]]), "last": str(p.days[idx[-1]])}
 
 
@@ -252,7 +256,11 @@ def rank(card):
     inside = np.flatnonzero(within(card, ref))
     if not len(inside):
         raise data.DataError("no prices in those dates")
+    if card["measure"] == "volatility" and len(inside) < MIN_SWING_DAYS:
+        raise data.DataError(f"swings need at least {MIN_SWING_DAYS} trading days, and those dates have {len(inside)}")
     days = ref.days[inside]
+    # a stock that hardly traded is not comparable
+    enough = MIN_SWING_DAYS if card["measure"] == "volatility" else min(MIN_SWING_DAYS, len(inside) // 2 + 1)
     first = days[0] if card["measure"] == "recovery" else ref.days[max(inside[0] - 1, 0)]
     for sym, m in data.members().items():
         if card["industry"] and m["industry"] != card["industry"]:
@@ -273,7 +281,7 @@ def rank(card):
                 skipped["not back yet"] += 1
             else:
                 rows.append((r["days"], sym, m["name"], r))
-        elif s := stats(p, card):
+        elif within(card, p).sum() >= enough and (s := stats(p, card)):
             rows.append((abs(s["max_fall"]) if card["measure"] == "max_fall" else s[card["measure"]], sym, m["name"], s))
         else:
             skipped["no full history"] += 1

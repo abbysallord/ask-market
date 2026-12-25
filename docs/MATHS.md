@@ -27,7 +27,7 @@ Monthly: the same total, split equally over the first allowed bar of every calen
 ## compare and rank
 The start bar is the last bar before the first allowed bar, so a year's return counts its first day, the way published returns do. If there is no earlier bar, the start bar is the first allowed bar.
 - return: last allowed close over the start bar's close, minus 1
-- volatility: standard deviation (n-1) of daily log returns from the start bar to the last allowed bar, times sqrt(252)
+- volatility: standard deviation (n-1) of daily log returns from the start bar to the last allowed bar, times sqrt(252). Only given when at least 20 bars are allowed
 - max_fall: the lowest value of close over highest close so far, minus 1, from the start bar to the last allowed bar
 
 In a comparison, if any of the stocks has no bar before `from`, all of them start on the first day that every one of them has traded, and that day is the start bar for all. In a ranking, stocks whose first bar is after the Nifty 50's start bar are left out.
