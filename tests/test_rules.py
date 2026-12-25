@@ -230,3 +230,10 @@ def test_the_column_says_what_was_measured(when, head):
          "rand": None, "verdict": "NOT ENOUGH CASES"}
     first, second = render.event(card.check({"kind": "event", "symbol": "Nifty", "when": when}), r)[0][:2]
     assert head in first and len(first) == len(second)
+
+
+def test_compare_takes_up_to_ten():
+    syms = list(data.members())[:11]
+    assert len(card.check({"kind": "compare", "symbols": syms[:10]})["symbols"]) == 10
+    with pytest.raises(card.CardError, match="2 to 10"):
+        card.check({"kind": "compare", "symbols": syms})

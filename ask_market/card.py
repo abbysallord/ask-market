@@ -35,7 +35,7 @@ NEXT = {
     "advice": ["which stocks gave the best returns this year?", "test RSI rotation, z-score and breakout strategies"],
     "prediction": ["what does Nifty usually do after a new 52-week high?", "is there really a December rally in Nifty?"],
     "account": ["compare Infosys, TCS and Wipro since 2022"],
-    "other_data": ["test pairs trading, gap and close-to-open strategies", "what does TCS do after falling 5% in a day?"],
+    "other_data": ["what does Nifty do after a new 52-week high?", "test pairs trading, gap and close-to-open strategies", "what does TCS do after falling 5% in a day?"],
     "unclear": ["if I'd put 5000 in Nifty every time it fell 2%, would I beat a monthly SIP?",
                 "test RSI rotation, pairs trading and z-score strategies", "which stocks recovered fastest after the 2020 crash?"],
 }
@@ -168,8 +168,8 @@ def check(card):
         out["cant"] = sorted(" ".join(x.split()) for x in cant)[:10]
     elif kind == "compare":
         syms = card.get("symbols")
-        if not isinstance(syms, list) or not 2 <= len(syms) <= 6:
-            raise CardError("symbols must list 2 to 6 names")
+        if not isinstance(syms, list) or not 2 <= len(syms) <= 10:
+            raise CardError("symbols must list 2 to 10 names")
         out["symbols"] = sorted({symbol(s) for s in syms})
         if len(out["symbols"]) < 2:
             raise CardError("symbols must be different")
