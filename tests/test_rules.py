@@ -1,5 +1,10 @@
 import json
+import os
 import re
+import sqlite3
+import subprocess
+import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -237,3 +242,37 @@ def test_compare_takes_up_to_ten():
     assert len(card.check({"kind": "compare", "symbols": syms[:10]})["symbols"]) == 10
     with pytest.raises(card.CardError, match="2 to 10"):
         card.check({"kind": "compare", "symbols": syms})
+
+
+def run_cli(home, *args, **env):
+    code = "from ask_market.cli import main; main()"
+    return subprocess.Popen([sys.executable, "-c", code, *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            env={**os.environ, "ASK_MARKET_HOME": str(home), **env})
+
+
+def saved_prices(home):
+    with sqlite3.connect(home / "prices.db") as db:
+        db.execute("create table bars(symbol text, day text, o real, h real, l real, c real, v real, primary key(symbol, day)) without rowid")
+        days = [str(date(2024, 1, 1) + timedelta(days=i)) for i in range(60)]
+        db.executemany("insert into bars values(?,?,1,1,1,?,1)", [(s, d, 1 + i / 100) for s in ("TCS", "INFY") for i, d in enumerate(days)])
+
+
+PAIR = json.dumps({"kind": "compare", "symbols": ["TCS", "INFY"]})
+
+
+def test_works_when_the_terminal_is_not_utf8(tmp_path):
+    saved_prices(tmp_path)
+    out, err = run_cli(tmp_path, "--card", PAIR, PYTHONIOENCODING="cp1252").communicate()
+    assert not err and "\u00b7 Dividends" in out.decode("utf-8")
+
+
+def test_a_closed_pipe_is_quiet(tmp_path):
+    saved_prices(tmp_path)
+    p = run_cli(tmp_path, "--card", PAIR)
+    p.stdout.close()
+    assert p.stderr.read() == b"" and p.wait() == 0
+
+
+def test_no_prices_is_said_before_asking_the_ai(tmp_path):
+    p = run_cli(tmp_path, "does nifty bounce?", PATH="")
+    assert b"no prices saved yet. Run: ask-market update" in p.communicate()[1] and p.returncode == 1

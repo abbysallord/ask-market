@@ -36,7 +36,7 @@ def kite(*args):
     if tuple(args[:2]) not in ALLOWED:
         raise DataError(f"blocked: kite {' '.join(args[:2])}")
     try:
-        run = subprocess.run(["kite", "--json", *args], capture_output=True, text=True, timeout=40)
+        run = subprocess.run(["kite", "--json", *args], capture_output=True, text=True, encoding="utf-8", timeout=40)
     except FileNotFoundError:
         raise DataError("Kite CLI is not installed: https://github.com/zerodha/kite-cli")
     except subprocess.TimeoutExpired:
@@ -52,7 +52,7 @@ def kite(*args):
 
 
 def members():
-    with open(Path(__file__).with_name("nifty500.csv"), newline="") as f:
+    with open(Path(__file__).with_name("nifty500.csv"), newline="", encoding="utf-8") as f:
         return {r["Symbol"]: {"name": r["Company Name"], "industry": r["Industry"]} for r in csv.DictReader(f)}
 
 

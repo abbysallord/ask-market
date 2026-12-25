@@ -19,7 +19,7 @@ def claude(question, model):
            "--system-prompt", prompt.text()]
     try:  # an empty folder, so no project notes leak into the question
         with tempfile.TemporaryDirectory() as d:
-            run = subprocess.run(cmd, input=question, capture_output=True, text=True, timeout=120, cwd=d)
+            run = subprocess.run(cmd, input=question, capture_output=True, text=True, encoding="utf-8", timeout=120, cwd=d)
         out = json.loads(run.stdout)
     except FileNotFoundError:
         raise AskError("Claude Code is not installed: https://claude.com/claude-code")
